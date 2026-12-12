@@ -449,7 +449,7 @@ select:focus,input:focus{border-color:#1d4ed8;box-shadow:0 0 0 4px rgba(29,78,21
 </div>
 <script>
 var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g6","name":"سادس ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"analysis","name":"التحليل وإبداء الرأي","icon":"🧠"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]}];
-var TOTAL=2490;
+var TOTAL=2540;
 
 </script>
 <script src="assets/q-g3-reading.js"></script>
@@ -516,11 +516,35 @@ function tone(freq, dur, type, vol, delay) {
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
 }
+/* ---- التعزيز الصوتي: عبارات تشجيع حقيقية بصوت المعلم ---- */
+var SND_BASE = 'https://flexai-sherif-bot.github.io/lughati-games/sounds/';
+var PRAISE = [];
+(function () { for (var i = 3; i <= 26; i++) PRAISE.push(SND_BASE + 'extra' + (i < 10 ? '0' : '') + i + '.mp3'); })();
+var _clips = {};
+function clip(url) {
+  if (!_clips[url]) { var a = new Audio(); a.src = url; a.preload = 'auto'; a.volume = .95; _clips[url] = a; }
+  return _clips[url];
+}
+function playClip(url) {
+  if (!soundOn()) return;
+  try { var a = clip(url); a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+}
+function praise() { playClip(PRAISE[rnd(PRAISE.length)]); }
+function oops() { playClip(SND_BASE + 'sad.mp3'); }
+function cheer() { playClip(SND_BASE + 'cheer.mp3'); }
+function unlockAudio() {
+  try {
+    var a = clip(SND_BASE + 'extra03.mp3');
+    a.muted = true;
+    var pr = a.play();
+    if (pr && pr.then) pr.then(function () { a.pause(); a.muted = false; a.currentTime = 0; }).catch(function () {});
+  } catch (e) {}
+}
 var SFX = {
-  good: function () { tone(660, .12, 'triangle', .16, 0); tone(990, .16, 'triangle', .14, .09); },
-  bad: function () { tone(200, .18, 'sawtooth', .12, 0); tone(150, .22, 'sawtooth', .1, .1); },
-  pop: function () { tone(880, .07, 'square', .1, 0); },
-  win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, .2, 'triangle', .15, i * .1); }); },
+  good: function () { tone(660, .1, 'triangle', .12, 0); praise(); },
+  bad: function () { tone(200, .16, 'sawtooth', .1, 0); oops(); },
+  pop: function () { tone(880, .05, 'square', .07, 0); },
+  win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, .18, 'triangle', .12, i * .1); }); cheer(); },
   tick: function () { tone(1200, .04, 'square', .05, 0); }
 };
 
@@ -1497,12 +1521,21 @@ function boot() {
   if (sb) sb.onclick = toggleSound;
   paintSound();
   route();
-  document.addEventListener('pointerdown', function once() {
+  function firstTouch() {
     var c = ac(); if (c && c.state === 'suspended') c.resume();
-    document.removeEventListener('pointerdown', once);
-  });
+    unlockAudio();
+    document.removeEventListener('pointerdown', firstTouch);
+    document.removeEventListener('touchstart', firstTouch);
+  }
+  document.addEventListener('pointerdown', firstTouch);
+  document.addEventListener('touchstart', firstTouch);
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t) return;
+    if (t.closest && t.closest('button, .btn, .mini, .pbtn, .tile, .game, a[href^="#/"]')) SFX.pop();
+  }, true);
 }
 if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
 </script>
 </body>
-</html>
+  </html>
