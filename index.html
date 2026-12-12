@@ -418,6 +418,124 @@ select:focus,input:focus{border-color:#1d4ed8;box-shadow:0 0 0 4px rgba(29,78,21
 .banner img{display:block;width:100%;height:auto}
 .banner .cap{position:absolute;inset-inline:0;bottom:0;padding:14px 16px;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(0deg,rgba(3,15,58,.92),rgba(3,15,58,.05));text-shadow:0 2px 8px rgba(0,0,0,.6)}
 @media(max-width:600px){.banner .cap{font-size:12px;padding:10px 12px}}
+
+/* ===== لمسات جمالية: توهج، انتقالات ناعمة، حركة كروت وأزرار ===== */
+@keyframes floatUp { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes softGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(255,216,77,0); } 50% { box-shadow: 0 0 26px rgba(255,216,77,.35); } }
+@keyframes borderShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes sheen { from { transform: translateX(-140%) skewX(-16deg); } to { transform: translateX(260%) skewX(-16deg); } }
+
+/* دخول العناصر بتتابع ناعم */
+#app > * { animation: floatUp .5s cubic-bezier(.2,.7,.3,1) both; }
+#app > *:nth-child(2) { animation-delay: .06s; }
+#app > *:nth-child(3) { animation-delay: .12s; }
+#app > *:nth-child(4) { animation-delay: .18s; }
+#app > *:nth-child(5) { animation-delay: .22s; }
+
+/* كروت: رفع + شادو متحرك + حد مضيء */
+.gcard, .tile, .game, .skill, .qitem, .panel, .stat, .rev {
+  transition: transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease, border-color .28s ease;
+  will-change: transform;
+}
+.gcard:hover, .tile:hover, .game:hover, .qitem:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(3,15,58,.18); }
+.gcard { position: relative; }
+.gcard::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 27px; pointer-events: none; opacity: 0;
+  background: linear-gradient(120deg, rgba(255,216,77,.0), rgba(255,216,77,.55), rgba(124,58,237,.35), rgba(255,216,77,0));
+  background-size: 200% 100%; transition: opacity .3s ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; padding: 2px;
+}
+.gcard:hover::after { opacity: 1; animation: borderShift 2.4s linear infinite; }
+.skill:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(3,15,58,.12); }
+.panel { box-shadow: 0 18px 40px rgba(3,15,58,.16), inset 0 0 0 1px rgba(255,255,255,.6); }
+
+/* أزرار: بريق يمر عند المرور */
+.btn-gold, .mini.gold, .pbtn { position: relative; overflow: hidden; }
+.btn-gold::after, .mini.gold::after {
+  content: ''; position: absolute; top: -40%; left: 0; width: 42%; height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+  opacity: 0; pointer-events: none;
+}
+.btn-gold:hover::after, .mini.gold:hover::after { opacity: 1; animation: sheen .85s ease; }
+.btn, .mini, .pbtn, .opt, .mcard, .chip, .mem, .nav a { transition: transform .2s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease; }
+.btn:active, .mini:active, .pbtn:active, .opt:active, .chip:active { transform: translateY(1px) scale(.99); }
+
+/* شرائح الإحصاء: نبض توهج هادئ */
+.stat { animation: softGlow 5.5s ease-in-out infinite; }
+.stat:nth-child(2) { animation-delay: .7s; }
+.stat:nth-child(3) { animation-delay: 1.4s; }
+.stat:nth-child(4) { animation-delay: 2.1s; }
+.stat:hover { transform: translateY(-4px) scale(1.02); }
+
+/* العناوين: توهج خفيف */
+.sec h2 { animation: softGlow 6s ease-in-out infinite; border-radius: 12px; }
+
+/* سؤال اللعبة: حد مضيء ناعم */
+.qbox { box-shadow: 0 12px 28px rgba(9,20,54,.12), 0 0 0 1px rgba(255,216,77,.35); }
+
+/* الخيارات: توهج عند المرور */
+.opt:hover { box-shadow: 0 10px 24px rgba(29,78,216,.16), 0 0 0 3px rgba(255,216,77,.28); }
+
+/* التذييل: توهج ذهبي خفيف */
+.foot { box-shadow: inset 0 0 40px rgba(255,216,77,.10), 0 16px 34px rgba(0,0,0,.28); }
+
+/* الشريط العلوي: ظل ناعم */
+.topbar { box-shadow: 0 8px 24px rgba(3,15,58,.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  #app > * { animation: none !important; }
+  .stat, .sec h2 { animation: none !important; }
+  .gcard::after { display: none; }
+}
+@media (max-width: 600px) {
+  /* موبايل: نفس اللمسات لكن أخف لتفادي أي لاج */
+  .gcard:hover, .tile:hover, .game:hover, .qitem:hover, .stat:hover { transform: none; }
+  .stat { animation: none; }
+  .sec h2 { animation: none; }
+}
+
+/* ===== طبقة الجمال الفخم: خلفية حية + توهج تفاعلي + ظهور تدريجي ===== */
+body::before{content:'';position:fixed;inset:-18%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 38% at 18% 18%, rgba(29,78,216,.38), transparent 62%),
+    radial-gradient(34% 34% at 82% 26%, rgba(124,58,237,.30), transparent 64%),
+    radial-gradient(46% 46% at 50% 92%, rgba(255,183,3,.18), transparent 62%);
+  animation:auroraDrift 26s ease-in-out infinite alternate; filter:blur(8px)}
+@keyframes auroraDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.07)}100%{transform:translate3d(-1%,1%,0) scale(1.02)}}
+
+/* توهج يتبع المؤشر داخل الهيرو */
+.hero{position:relative;overflow:hidden}
+.hero .spot{position:absolute;inset:0;pointer-events:none;border-radius:30px;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(520px 300px at var(--mx,70%) var(--my,20%), rgba(255,216,77,.26), transparent 68%)}
+.hero:hover .spot{opacity:1}
+
+/* كروت بتتفاعل مع الماوس (ميل خفيف) */
+.tilt{transition:transform .18s ease-out, box-shadow .28s ease}
+.tilt.on{transition:none}
+
+/* ظهور تدريجي عند التمرير */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* شرارات ذهبية صاعدة */
+.sparkfield{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sparkfield i{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#fffdf0,#ffd84d 60%,rgba(255,183,3,0) 72%);
+  animation:sparkUp linear infinite}
+@keyframes sparkUp{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translateY(-108vh) scale(1);opacity:0}}
+
+@media (max-width:700px){
+  body::before{animation:none}
+  .sparkfield{display:none}
+  .hero .spot{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  .sparkfield{display:none}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -1513,6 +1631,57 @@ function viewStats() {
     '<div class="gcard"><h3>🎮 الألعاب</h3><p class="gsum">مرات اللعب وأفضل نتيجة</p>' + (gm || '<div class="rev">لسه ملعبتش ألعاب.</div>') + '</div></div>';
 }
 
+
+/* ---- تأثيرات الواجهة: ميل الكروت، ظهور تدريجي، شرارات، توهج الهيرو ---- */
+function initFX() {
+  var app = document.getElementById('app');
+  if (!app) return;
+  var hoverOK = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // ظهور تدريجي
+  var targets = app.querySelectorAll('.gcard, .tile, .game, .panel, .sec, .stat');
+  if ('IntersectionObserver' in window && hoverOK) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .08 });
+    Array.prototype.forEach.call(targets, function (t) { t.classList.add('reveal'); io.observe(t); });
+  }
+  if (!hoverOK) return;
+  // ميل الكروت
+  Array.prototype.forEach.call(app.querySelectorAll('.gcard, .tile, .game'), function (card) {
+    card.classList.add('tilt');
+    card.addEventListener('pointermove', function (ev) {
+      var r = card.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width - .5, py = (ev.clientY - r.top) / r.height - .5;
+      card.style.transform = 'perspective(700px) rotateY(' + (px * 6).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg) translateY(-4px)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  });
+  // توهج الهيرو
+  var hero = app.querySelector('.hero');
+  if (hero) {
+    var spot = document.createElement('div'); spot.className = 'spot'; hero.appendChild(spot);
+    hero.addEventListener('pointermove', function (ev) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+}
+function initSparks() {
+  if (window.matchMedia && window.matchMedia('(max-width:700px)').matches) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var f = document.createElement('div'); f.className = 'sparkfield';
+  for (var i = 0; i < 14; i++) {
+    var s = document.createElement('i');
+    s.style.left = (Math.random() * 100).toFixed(1) + '%';
+    s.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
+    s.style.animationDelay = (Math.random() * 9).toFixed(1) + 's';
+    s.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    f.appendChild(s);
+  }
+  document.body.appendChild(f);
+}
+
 /* ===== التشغيل ===== */
 function boot() {
   buildData();
@@ -1521,6 +1690,7 @@ function boot() {
   var sb = $('#snd');
   if (sb) sb.onclick = toggleSound;
   paintSound();
+  initSparks();
   route();
   function firstTouch() {
     var c = ac(); if (c && c.state === 'suspended') c.resume();
