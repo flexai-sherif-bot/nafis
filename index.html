@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261212-2128">
+<meta name="nafis-build" content="20261212-2132">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -577,12 +577,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2540;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261212-2128"></script>
-<script src="assets/q-g3-taste.js?v=20261212-2128"></script>
-<script src="assets/q-g3-vocab.js?v=20261212-2128"></script>
-<script src="assets/q-g6-reading.js?v=20261212-2128"></script>
-<script src="assets/q-g6-analysis.js?v=20261212-2128"></script>
-<script src="assets/q-g6-vocab.js?v=20261212-2128"></script>
+<script src="assets/q-g3-reading.js?v=20261212-2132"></script>
+<script src="assets/q-g3-taste.js?v=20261212-2132"></script>
+<script src="assets/q-g3-vocab.js?v=20261212-2132"></script>
+<script src="assets/q-g6-reading.js?v=20261212-2132"></script>
+<script src="assets/q-g6-analysis.js?v=20261212-2132"></script>
+<script src="assets/q-g6-vocab.js?v=20261212-2132"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -737,22 +737,8 @@ function shortQ(q, n) {
 }
 
 /* ---- التنقل ---- */
-/* حماية الأداء: لو الجهاز بطيء فعلاً (إطارات أقل من ٢٥ في الثانية) نخفّف التأثيرات الثقيلة */
-(function () {
-  setTimeout(function () {
-    try {
-      var f = 0, t0 = performance.now();
-      (function tick() {
-        f++;
-        if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
-        else {
-          var fps = f / ((performance.now() - t0) / 1000);
-          if (fps < 25) document.documentElement.classList.add('lite');
-        }
-      })();
-    } catch (e) {}
-  }, 2500);
-})();
+/* حماية الأداء: الحركة شغّالة دايمًا. التخفيف الوحيد للشاشات الصغيرة (أقل من ٧٠٠ بكسل)
+   عن طريق CSS، وكلاس .lite متاح يدويًا (html.lite) لو احتجناه لجهاز بطيء. */
 var VIEW = { name: 'home' };
 function go(hash) { location.hash = hash; }
 function route() {
@@ -1750,7 +1736,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261212-2128';
+  var B='20261212-2132';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
