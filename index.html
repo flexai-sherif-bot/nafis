@@ -6,6 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
+<meta name="nafis-build" content="20261212-2117">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -365,15 +366,23 @@ select:focus,input:focus{border-color:#1d4ed8;box-shadow:0 0 0 4px rgba(29,78,21
   .hero-line{margin-inline:auto}
   .hero-cta{justify-content:center}
   .hero-figure{order:-1}
-  .hero-scene{width:100%;max-width:540px;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;
+  .hero-scene{width:100%;max-width:540px;aspect-ratio:16/11;object-fit:cover;object-position:center 30%;
   border-radius:22px;border:4px solid var(--gold);background:#071335;box-shadow:0 18px 44px rgba(3,15,58,.45);
   animation:glowPulse 6s ease-in-out infinite}
-@media(max-width:820px){.hero-scene{aspect-ratio:16/11;max-width:100%}}
   .deco{display:none}
   .match{grid-template-columns:1fr 1fr}
 }
+/* ===== احترام «تقليل الحركة»: الحركة بس هي اللي بتقف — الشادو والتوهج والتدرجات والألوان تفضل زي ما هي ===== */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+  #app > *{opacity:1!important;transform:none!important}
+  .stat{box-shadow:0 0 22px rgba(255,216,77,.26),0 10px 22px rgba(3,15,58,.16)}
+  .sec h2{box-shadow:0 0 18px rgba(255,216,77,.20)}
+  .hero-scene{box-shadow:0 0 0 6px rgba(255,216,77,.24),0 18px 44px rgba(3,15,58,.45)}
+  .hero .sparks i{opacity:.7}
+  body::before{animation:none}
+  .sparkfield{display:none}
+  .reveal{opacity:1;transform:none}
 }
 
 /* لمسات نافس: شرارات ذهبية + اسم بخط عربي */
@@ -484,9 +493,8 @@ select:focus,input:focus{border-color:#1d4ed8;box-shadow:0 0 0 4px rgba(29,78,21
 .topbar { box-shadow: 0 8px 24px rgba(3,15,58,.35); }
 
 @media (prefers-reduced-motion: reduce) {
-  #app > * { animation: none !important; }
-  .stat, .sec h2 { animation: none !important; }
-  .gcard::after { display: none; }
+  /* التوهج الذهبي على الكروت يفضل ظاهر ثابت، من غير حركة */
+  .gcard::after { opacity: .6 !important; animation: none !important; }
 }
 @media (max-width: 600px) {
   /* موبايل: نفس اللمسات لكن أخف لتفادي أي لاج */
@@ -535,7 +543,15 @@ body::before{content:'';position:fixed;inset:-18%;z-index:0;pointer-events:none;
   body::before{animation:none}
   .sparkfield{display:none}
   .reveal{opacity:1;transform:none}
+  .hero .spot{opacity:.55;display:block}
 }
+
+/* ===== أساس فخم ثابت: يبان حتى لو كل الحركة متوقفة (ويندوز «تقليل الحركة») ===== */
+.gcard{box-shadow:var(--shadow),0 0 0 1px rgba(255,216,77,.35),0 0 26px rgba(255,216,77,.14)}
+.tile,.game,.qitem,.panel,.skill,.rev{box-shadow:var(--shadow-sm),0 0 18px rgba(255,216,77,.10)}
+.hero{box-shadow:inset 0 0 0 1px rgba(255,216,77,.35),0 0 40px rgba(255,216,77,.12)}
+.btn-gold{box-shadow:0 10px 24px rgba(255,183,3,.34),inset 0 1px 0 rgba(255,255,255,.6)}
+.opt,.mcard,.chip,.mem{box-shadow:0 6px 16px rgba(3,15,58,.14),0 0 0 1px rgba(255,216,77,.22)}
 </style>
 </head>
 <body>
@@ -570,12 +586,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2540;
 
 </script>
-<script src="assets/q-g3-reading.js"></script>
-<script src="assets/q-g3-taste.js"></script>
-<script src="assets/q-g3-vocab.js"></script>
-<script src="assets/q-g6-reading.js"></script>
-<script src="assets/q-g6-analysis.js"></script>
-<script src="assets/q-g6-vocab.js"></script>
+<script src="assets/q-g3-reading.js?v=20261212-2117"></script>
+<script src="assets/q-g3-taste.js?v=20261212-2117"></script>
+<script src="assets/q-g3-vocab.js?v=20261212-2117"></script>
+<script src="assets/q-g6-reading.js?v=20261212-2117"></script>
+<script src="assets/q-g6-analysis.js?v=20261212-2117"></script>
+<script src="assets/q-g6-vocab.js?v=20261212-2117"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -643,9 +659,23 @@ function clip(url) {
   if (!_clips[url]) { var a = new Audio(); a.src = url; a.preload = 'auto'; a.volume = .95; _clips[url] = a; }
   return _clips[url];
 }
-function playClip(url) {
+function playClip(url, tries) {
   if (!soundOn()) return;
-  try { var a = clip(url); a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  tries = tries || 0;
+  var a;
+  try { a = clip(url); } catch (e) { return; }
+  a.onerror = function () {
+    if (tries < 3) { var alt = PRAISE[rnd(PRAISE.length)]; if (alt !== url) playClip(alt, tries + 1); }
+  };
+  try {
+    a.currentTime = 0;
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () {
+      if (tries < 3) { var alt = PRAISE[rnd(PRAISE.length)]; if (alt !== url) playClip(alt, tries + 1); }
+    });
+  } catch (e) {
+    if (tries < 3) { var alt2 = PRAISE[rnd(PRAISE.length)]; if (alt2 !== url) playClip(alt2, tries + 1); }
+  }
 }
 function praise() { playClip(PRAISE[rnd(PRAISE.length)]); }
 function oops() { playClip(SND_BASE + 'sad.mp3'); }
@@ -1709,5 +1739,21 @@ function boot() {
 }
 if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
 </script>
+
+<script>
+/* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
+(function(){
+  var B='20261212-2117';
+  try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
+  try{
+    fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.v&&j.v!==B){
+        try{sessionStorage.setItem('nafis_seen',j.v);}catch(e){}
+        location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash);
+      } else { try{sessionStorage.setItem('nafis_seen',B);}catch(e){} }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
-    </html>
+</html>
