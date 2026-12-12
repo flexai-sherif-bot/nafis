@@ -724,6 +724,7 @@ function route() {
   stopGame();
   VIEW = { name: parts[0] || 'home', args: parts.slice(1) };
   render();
+  if (typeof initFX === 'function') initFX();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function render() {
@@ -1636,7 +1637,7 @@ function viewStats() {
 function initFX() {
   var app = document.getElementById('app');
   if (!app) return;
-  var hoverOK = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var hoverOK = (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) || window.innerWidth >= 1024;
   // ظهور تدريجي
   var targets = app.querySelectorAll('.gcard, .tile, .game, .panel, .sec, .stat');
   if ('IntersectionObserver' in window && hoverOK) {
@@ -1709,4 +1710,4 @@ function boot() {
 if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
 </script>
 </body>
-  </html>
+    </html>
