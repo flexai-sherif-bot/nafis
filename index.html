@@ -1440,6 +1440,7 @@ function startExam(gid, sid) {
       var el = document.createElement('button'); el.className = 'opt';
       el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج'][k] + '</span><span>' + esc(o.t) + '</span>';
       el.onclick = function () {
+        SFX.pop();
         chosen = o;
         $$('.opt', optsEl).forEach(function (x) { x.style.borderColor = ''; x.classList.remove('ok'); });
         el.style.borderColor = '#1d4ed8'; el.classList.add('ok');
@@ -1479,7 +1480,7 @@ function startExam(gid, sid) {
           (r.ok ? '' : '<div class="ok">الإجابة الصح: ' + esc(r.right) + '</div>') +
           '<div class="why">' + esc(r.why || '') + '</div></div>';
       }).join('') + '</div>';
-    if (score >= 80) { SFX.win(); confetti(); }
+    if (score >= 80) { SFX.win(); confetti(); } else { praise(); }
   }
   G.cleanup.push(function () { clearInterval(iv); });
   iv = every(function () {
