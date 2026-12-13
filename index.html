@@ -586,15 +586,15 @@ html.lite .gcard::after{opacity:.55;animation:none}
 </div>
 <script>
 var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g6","name":"سادس ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"analysis","name":"التحليل وإبداء الرأي","icon":"🧠"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]}];
-var TOTAL=2513;
+var TOTAL=0;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0719"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0719"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0719"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0719"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0719"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0719"></script>
+<script src="assets/q-g3-reading.js?v=20261213-2225"></script>
+<script src="assets/q-g3-taste.js?v=20261213-2225"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-2225"></script>
+<script src="assets/q-g6-reading.js?v=20261213-2225"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-2225"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-2225"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -610,7 +610,7 @@ function buildData() {
     };
   });
   var t = 0; D.grades.forEach(function (g) { g.skills.forEach(function (sk) { t += sk.count; }); });
-  D.meta.total = t;
+  D.meta.total = t; TOTAL = t;
 }
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -892,7 +892,7 @@ function heroHTML() {
     '</section>' +
     '<div class="stats">' +
     '<div class="stat"><b>' + totalQs().toLocaleString('ar-EG') + '</b><span>سؤال نافس</span></div>' +
-    '<div class="stat"><b>٦</b><span>مهارات</span></div>' +
+    '<div class="stat"><b>' + arNum(D.grades.reduce(function (n, g) { return n + g.skills.length; }, 0)) + '</b><span>مهارات</span></div>' +
     '<div class="stat"><b>٢</b><span>صفوف دراسية</span></div>' +
     '<div class="stat"><b>٧</b><span>ألعاب متنوعة</span></div>' +
     '</div>';
