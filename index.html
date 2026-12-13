@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0641">
+<meta name="nafis-build" content="20261213-0644">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -589,12 +589,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0641"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0641"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0641"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0641"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0641"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0641"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0644"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0644"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0644"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0644"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0644"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0644"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -1071,7 +1071,7 @@ function startShooter(gid, sid) {
     '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">١ / ١٠</span><span class="pill live" id="lv">❤❤❤</span></div>' +
     '<div class="qbox" id="q"></div>' +
     '<div class="arena" id="arena"><div class="grid"></div>' +
-    '<div class="hud"><span id="hudq">السؤال ١</span><span id="hudl">٣ محاولات</span></div></div>';
+    '<div class="hud"><span id="hudq">السؤال ١</span><span id="hudl">المحاولات: ٣</span></div></div>';
   var arena = $('#arena'), qEl = $('#q');
   var nodes = [], items = [], running = false, last = 0;
 
@@ -1079,7 +1079,7 @@ function startShooter(gid, sid) {
     $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
     $('#lv').textContent = new Array(lives + 1).join('❤') || '—';
     $('#hudq').textContent = 'السؤال ' + arNum(i + 1) + ' من ' + arNum(qs.length);
-    $('#hudl').textContent = arNum(lives) + ' محاولات';
+    $('#hudl').textContent = 'المحاولات: ' + arNum(lives);
   }
   function clearTargets() {
     nodes.forEach(function (n) { n.remove(); }); nodes = []; items = [];
@@ -1763,7 +1763,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0641';
+  var B='20261213-0644';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
