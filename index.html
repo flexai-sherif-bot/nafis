@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0635">
+<meta name="nafis-build" content="20261213-0638">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -590,12 +590,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0635"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0635"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0635"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0635"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0635"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0635"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0638"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0638"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0638"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0638"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0638"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0638"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -948,7 +948,7 @@ function viewHome() {
     '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/cartoon2.webp" alt=""><h2>بنك الأسئلة والاختبار</h2></div>' +
     '<div class="tiles">' +
     '<div class="tile" onclick="location.hash=\'#/bank\'"><b>📚 بنك أسئلة نافس</b><span>تصفح وابحث في كل الأسئلة مع الإجابة والتفسير</span></div>' +
-    '<div class="tile" onclick="location.hash=\'#/exam\'"><b>📝 اختبار نافس تجريبي</b><span>20 سؤال بمؤقّت ونتيجة ومراجعة</span></div>' +
+    '<div class="tile" onclick="location.hash=\'#/exam\'"><b>📝 اختبار نافس تجريبي</b><span>٢٠ سؤال بمؤقّت ونتيجة ومراجعة</span></div>' +
     '<div class="tile" onclick="location.hash=\'#/stats\'"><b>📊 تقدمي</b><span>نتايجك وأفضل ألعابك محفوظة على جهازك</span></div>' +
     '</div>';
 }
@@ -1572,7 +1572,7 @@ function paintBank() {
 /* ===== اختبار نافس التجريبي ===== */
 function viewExam(gid, sid) {
   if (!gid) {
-    var html = '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-2.webp" alt=""><h2>اختبار نافس تجريبي</h2><span class="hint">20 سؤال · 20 دقيقة · نتيجة ومراجعة</span></div><div class="grades">';
+    var html = '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-2.webp" alt=""><h2>اختبار نافس تجريبي</h2><span class="hint">٢٠ سؤال · ٢٠ دقيقة · نتيجة ومراجعة</span></div><div class="grades">';
     D.grades.forEach(function (g) {
       html += '<div class="gcard"><h3>' + (g.id === 'g3' ? '🧒' : '🎓') + ' ' + esc(g.name) + '</h3>' +
         '<p class="gsum">اختار مهارة واحدة أو امتحان شامل</p>' +
@@ -1764,7 +1764,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0635';
+  var B='20261213-0638';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
