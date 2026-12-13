@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0712">
+<meta name="nafis-build" content="20261213-0717">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -589,12 +589,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0712"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0712"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0712"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0712"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0712"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0712"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0717"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0717"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0717"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0717"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0717"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0717"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -1265,7 +1265,7 @@ function startSpeed(gid, sid) {
   function round() {
     locked = false;
     var q = qs[i % qs.length];
-    $('#sc').textContent = score; $('#cb').textContent = '×' + arNum(combo + 1);
+    $('#sc').textContent = arNum(score); $('#cb').textContent = '×' + arNum(combo + 1);
     $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
     optsEl.innerHTML = '';
     optsOf(q).forEach(function (o, k) {
@@ -1278,9 +1278,9 @@ function startSpeed(gid, sid) {
         el.classList.add(ok ? 'ok' : 'bad');
         addAnswer(bankKey(gid, sid), ok);
         if (ok) {
-          combo++; SFX.good();
+          combo++; correct++; SFX.good();
           score += 10 * combo;
-          if (combo % 5 === 0) toast('كومبو ×' + combo + '!', 'good');
+          if (combo % 5 === 0) toast('كومبو ×' + arNum(combo) + '!', 'good');
         } else {
           combo = 0; wrongs++; SFX.bad();
           $$('.opt', optsEl).forEach(function (b2) { if (b2.dataset.ok === '1') b2.classList.add('ok'); });
@@ -1308,7 +1308,7 @@ function startWheel(gid, sid) {
     nums += '<span class="num" data-a="' + ang + '">' + (k + 1) + '</span>';
   }
   st.innerHTML = '<div class="gamebar"><span class="lbl">🎡 لف العجلة</span>' +
-    '<span class="pill gold" id="sc">0</span><span class="pill" id="qn">0 / 12</span></div>' +
+    '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">٠ / ١٢</span></div>' +
     '<div class="wheelwrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="hub">لف<br>العجلة</div>' + nums + '</div>' +
     '<button class="btn btn-gold" id="spin">لف العجلة 🎡</button></div>' +
     '<div id="wq" style="margin-top:14px"></div>';
@@ -1348,7 +1348,7 @@ function startWheel(gid, sid) {
         addAnswer(bankKey(gid, sid), o.ok);
         if (o.ok) { SFX.good(); score += 10; correct++; }
         else { SFX.bad(); $$('.opt', optsEl).forEach(function (b2) { if (b2.dataset.ok === '1') b2.classList.add('ok'); }); }
-        done++; $('#sc').textContent = score; $('#qn').textContent = arNum(done) + ' / ١٢';
+        done++; $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(done) + ' / ١٢';
         if (done >= pool.length) {
           later(function () { endScreen({ game: 'wheel', gid: gid, sid: sid, score: score, correct: correct, total: pool.length }); }, 900);
         }
@@ -1383,7 +1383,7 @@ function startMatch(gid, sid) {
     var w;
     if (sid === 'vocab') { w = quoted(q.q) || shortQ(q.q, 40); }
     else {
-      var stem = q.q.replace(/«[^»]*»/g, ' ').replace(/اقرأ:\s*/, ' ').replace(/\s+/g, ' ').trim();
+      var stem = q.q.replace(/«[^»]*»/g, ' ').replace(/اقرأ:\s*/, ' ').replace(/\s+/g, ' ').replace(/^[\s.،:؛\-]+/, '').trim();
       w = stem ? shortQ(stem, 70) : (quoted(q.q) || shortQ(q.q, 40));
     }
     return { w: w, a: q.a, q: q };
@@ -1412,7 +1412,7 @@ function startMatch(gid, sid) {
     if (ok) {
       SFX.good(); score += 10; correct++; done++;
       lEl.classList.add('done'); selL.el.classList.add('done'); selL.el.classList.remove('sel');
-      $('#sc').textContent = score; $('#qn').textContent = arNum(done) + ' / ' + arNum(pairs.length);
+      $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(done) + ' / ' + arNum(pairs.length);
       selL = null; locked = false;
       if (done >= pairs.length) { confetti(); later(function () { endScreen({ game: 'match', gid: gid, sid: sid, score: score, correct: correct, total: pairs.length }); }, 700); }
     } else {
@@ -1446,7 +1446,7 @@ function startLetters(gid, sid) {
     built = [];
     var q = qs[i];
     target = stripT(q.a).split(/\s+/)[0];
-    $('#sc').textContent = score; $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
+    $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
     $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
     slots.textContent = 'اكتب الكلمة هنا';
     tiles.innerHTML = '';
@@ -1497,7 +1497,7 @@ function startMemory(gid, sid) {
   });
   cards = shuffle(cards);
   st.innerHTML = '<div class="gamebar"><span class="lbl">🧠 اقلب الكروت ووصل السؤال بإجابته</span>' +
-    '<span class="pill gold" id="mv">0 حركة</span><span class="pill" id="pr">0 / 3</span></div>' +
+    '<span class="pill gold" id="mv">٠ حركة</span><span class="pill" id="pr">٠ / ' + arNum(qs.length) + '</span></div>' +
     '<div class="memgrid" id="grid"></div>';
   G.finish = function () { endScreen({ game: 'memory', gid: gid, sid: sid, score: Math.max(10, 240 - moves * 6), correct: pairs, total: qs.length }); };
   var grid = $('#grid'), open = [], moves = 0, pairs = 0, locked = false;
@@ -1942,7 +1942,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0712';
+  var B='20261213-0717';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
