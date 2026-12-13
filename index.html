@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0638">
+<meta name="nafis-build" content="20261213-0641">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -577,7 +577,6 @@ html.lite .gcard::after{opacity:.55;animation:none}
   <main id="app"></main>
   <footer class="foot">
     <div class="credits">
-      <span>إعداد <b>أ/ شريف الدمرداش</b></span>
       <span>المشرف التربوي <b>أ/ كارم إمبابي</b></span>
       <span>منصة <b>أ/ شريف الدمرداش</b></span>
       <span>مدير المدرسة <b>أ/ سعد الشهراني</b></span>
@@ -590,12 +589,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0638"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0638"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0638"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0638"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0638"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0638"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0641"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0641"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0641"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0641"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0641"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0641"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -1043,8 +1042,8 @@ function endScreen(o) {
   recordStudent(o.game, o.score, o.total);
   var acc = o.total ? Math.round(o.correct / o.total * 100) : 0;
   var msg = acc >= 80 ? 'ممتاز! مستوى نافس بقى قريب جدًا.' : acc >= 50 ? 'كويس! كمّل تدريب وهتوصل.' : 'محاولة كويسة — جرّب تاني وهتتحسن.';
-  var html = '<div class="result"><div class="big">' + o.score + '</div>' +
-    '<div class="sub">نقطة · ' + o.correct + ' من ' + o.total + ' صح (' + acc + '%)</div>' +
+  var html = '<div class="result"><div class="big">' + arNum(o.score) + '</div>' +
+    '<div class="sub">نقطة · ' + arNum(o.correct) + ' من ' + arNum(o.total) + ' صح (' + arNum(acc) + '%)</div>' +
     '<div class="msg2">' + msg + '</div>' +
     '<div class="hero-cta" style="justify-content:center;margin-top:16px">' +
     '<button class="btn btn-gold" onclick="newStudent()">➕ طالب جديد</button>' +
@@ -1069,18 +1068,18 @@ function startShooter(gid, sid) {
   var qs = pick(b.qs, 15), i = 0, score = 0, correct = 0, lives = 1;
   var st = stageEl();
   st.innerHTML = '<div class="gamebar"><span class="lbl">🎯 صوّب على الإجابة الصح</span>' +
-    '<span class="pill gold" id="sc">0</span><span class="pill" id="qn">1 / 10</span><span class="pill live" id="lv">❤❤❤</span></div>' +
+    '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">١ / ١٠</span><span class="pill live" id="lv">❤❤❤</span></div>' +
     '<div class="qbox" id="q"></div>' +
     '<div class="arena" id="arena"><div class="grid"></div>' +
-    '<div class="hud"><span id="hudq">السؤال 1</span><span id="hudl">3 محاولات</span></div></div>';
+    '<div class="hud"><span id="hudq">السؤال ١</span><span id="hudl">٣ محاولات</span></div></div>';
   var arena = $('#arena'), qEl = $('#q');
   var nodes = [], items = [], running = false, last = 0;
 
   function setHud() {
-    $('#sc').textContent = score; $('#qn').textContent = (i + 1) + ' / ' + qs.length;
+    $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
     $('#lv').textContent = new Array(lives + 1).join('❤') || '—';
-    $('#hudq').textContent = 'السؤال ' + (i + 1) + ' من ' + qs.length;
-    $('#hudl').textContent = lives + ' محاولات';
+    $('#hudq').textContent = 'السؤال ' + arNum(i + 1) + ' من ' + arNum(qs.length);
+    $('#hudl').textContent = arNum(lives) + ' محاولات';
   }
   function clearTargets() {
     nodes.forEach(function (n) { n.remove(); }); nodes = []; items = [];
@@ -1190,7 +1189,7 @@ function startDrag(gid, sid) {
     locked = false; sel = null;
     basket.className = 'basket'; basket.textContent = 'حط الإجابة هنا';
     var q = qs[i];
-    $('#sc').textContent = score; $('#qn').textContent = (i + 1) + ' / ' + qs.length;
+    $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
     $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
     tray.innerHTML = '';
     optsOf(q).forEach(function (o) {
@@ -1251,7 +1250,7 @@ function startSpeed(gid, sid) {
     '<div class="qbox" id="q"></div><div class="opts" id="opts"></div>';
   var optsEl = $('#opts'), locked = false;
   function tick() {
-    left--; $('#tm').textContent = left; $('#bar').style.width = (left / 90 * 100) + '%';
+    left--; $('#tm').textContent = arNum(left); $('#bar').style.width = (left / 90 * 100) + '%';
     if (left <= 5 && left > 0) SFX.tick();
     if (left <= 0) { clearInterval(iv); endScreen({ game: 'speed', gid: gid, sid: sid, score: score, correct: correct, total: correct + wrongs, review: review }); }
   }
@@ -1260,7 +1259,7 @@ function startSpeed(gid, sid) {
   function round() {
     locked = false;
     var q = qs[i % qs.length];
-    $('#sc').textContent = score; $('#cb').textContent = '×' + (combo + 1);
+    $('#sc').textContent = score; $('#cb').textContent = '×' + arNum(combo + 1);
     $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
     optsEl.innerHTML = '';
     optsOf(q).forEach(function (o, k) {
@@ -1343,7 +1342,7 @@ function startWheel(gid, sid) {
         addAnswer(bankKey(gid, sid), o.ok);
         if (o.ok) { SFX.good(); score += 10; correct++; }
         else { SFX.bad(); $$('.opt', optsEl).forEach(function (b2) { if (b2.dataset.ok === '1') b2.classList.add('ok'); }); }
-        done++; $('#sc').textContent = score; $('#qn').textContent = done + ' / 12';
+        done++; $('#sc').textContent = score; $('#qn').textContent = arNum(done) + ' / ١٢';
         if (done >= pool.length) {
           later(function () { endScreen({ game: 'wheel', gid: gid, sid: sid, score: score, correct: correct, total: pool.length }); }, 900);
         }
@@ -1402,7 +1401,7 @@ function startMatch(gid, sid) {
     if (ok) {
       SFX.good(); score += 10; correct++; done++;
       lEl.classList.add('done'); selL.el.classList.add('done'); selL.el.classList.remove('sel');
-      $('#sc').textContent = score; $('#qn').textContent = done + ' / ' + pairs.length;
+      $('#sc').textContent = score; $('#qn').textContent = arNum(done) + ' / ' + arNum(pairs.length);
       selL = null; locked = false;
       if (done >= pairs.length) { confetti(); later(function () { endScreen({ game: 'match', gid: gid, sid: sid, score: score, correct: correct, total: pairs.length }); }, 700); }
     } else {
@@ -1436,7 +1435,7 @@ function startLetters(gid, sid) {
     built = [];
     var q = qs[i];
     target = stripT(q.a).split(/\s+/)[0];
-    $('#sc').textContent = score; $('#qn').textContent = (i + 1) + ' / ' + qs.length;
+    $('#sc').textContent = score; $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
     $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
     slots.textContent = 'اكتب الكلمة هنا';
     tiles.innerHTML = '';
@@ -1502,7 +1501,7 @@ function startMemory(gid, sid) {
     if (locked || el.classList.contains('flip') || el.classList.contains('done')) return;
     el.classList.add('flip'); SFX.pop(); open.push({ el: el, c: c });
     if (open.length === 2) {
-      moves++; $('#mv').textContent = moves + ' حركة';
+      moves++; $('#mv').textContent = arNum(moves) + ' حركة';
       var a = open[0], b2 = open[1];
       var same = a.c.pid === b2.c.pid && a.c.kind !== b2.c.kind;
       addAnswer(bankKey(gid, sid), same);
@@ -1510,7 +1509,7 @@ function startMemory(gid, sid) {
         locked = true; SFX.good();
         later(function () {
           a.el.classList.add('done'); b2.el.classList.add('done'); open = []; locked = false;
-          pairs++; $('#pr').textContent = pairs + ' / ' + qs.length;
+          pairs++; $('#pr').textContent = arNum(pairs) + ' / ' + arNum(qs.length);
           if (pairs >= qs.length) { confetti(); later(function () { endScreen({ game: 'memory', gid: gid, sid: sid, score: Math.max(10, 120 - moves * 6), correct: pairs, total: qs.length }); }, 600); }
         }, 420);
       } else {
@@ -1563,7 +1562,7 @@ function paintBank() {
   }).join('') : '<div class="rev">مفيش نتايج مطابقة.</div>';
   var pages = Math.ceil(list.length / BANK.per);
   $('#bpager').innerHTML = '<button id="bprev"' + (BANK.page ? '' : ' disabled') + '>السابق</button>' +
-    '<span style="font-weight:800;color:#12306e;font-size:13px">' + (list.length ? (start + 1) + '–' + Math.min(start + BANK.per, list.length) : 0) + ' من ' + list.length.toLocaleString('ar-EG') + '</span>' +
+    '<span style="font-weight:800;color:#12306e;font-size:13px">' + (list.length ? arNum(start + 1) + '–' + arNum(Math.min(start + BANK.per, list.length)) : '٠') + ' من ' + list.length.toLocaleString('ar-EG') + '</span>' +
     '<button id="bnext"' + (BANK.page + 1 < pages ? '' : ' disabled') + '>التالي</button>';
   $('#bprev').onclick = function () { BANK.page--; paintBank(); };
   $('#bnext').onclick = function () { BANK.page++; paintBank(); };
@@ -1597,9 +1596,9 @@ function startExam(gid, sid) {
   function paint() {
     var q = qs[i];
     var mm = Math.floor(left / 60), ss = left % 60;
-    st.innerHTML = '<div class="gamebar"><span class="lbl">سؤال ' + (i + 1) + ' من ' + qs.length + '</span>' +
-      '<span class="pill gold" id="tm">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</span>' +
-      '<span class="spacer" style="flex:1"></span><span class="pill" id="cnt">' + answers.filter(function (a) { return a; }).length + ' مجاب</span></div>' +
+    st.innerHTML = '<div class="gamebar"><span class="lbl">سؤال ' + arNum(i + 1) + ' من ' + arNum(qs.length) + '</span>' +
+      '<span class="pill gold" id="tm">' + arNum(mm) + ':' + (ss < 10 ? '٠' : '') + arNum(ss) + '</span>' +
+      '<span class="spacer" style="flex:1"></span><span class="pill" id="cnt">' + arNum(answers.filter(function (a) { return a; }).length) + ' مجاب</span></div>' +
       '<div class="prog"><i style="width:' + (i / qs.length * 100) + '%"></i></div>' +
       '<div class="qbox"><span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div></div>' +
       '<div class="opts" id="opts"></div>' +
@@ -1640,7 +1639,7 @@ function startExam(gid, sid) {
     var score = Math.round(correct / qs.length * 100);
     addGame('exam-' + gid + '-' + (sid || 'all'), score, qs.length);
     st.innerHTML = '<div class="result"><div class="big">' + score + '%</div>' +
-      '<div class="sub">' + correct + ' من ' + qs.length + ' صح</div>' +
+      '<div class="sub">' + arNum(correct) + ' من ' + arNum(qs.length) + ' صح</div>' +
       '<div class="msg2">' + (score >= 80 ? 'مستوى نافس ممتاز — كمّل كده.' : score >= 50 ? 'مستوى كويس، ومحتاج مراجعة في الأسئلة اللي غلطت فيها.' : 'راجع المهارة تاني وجرّب الاختبار مرة كمان.') + '</div>' +
       '<div class="hero-cta" style="justify-content:center;margin-top:14px">' +
       '<button class="btn btn-gold" onclick="location.reload()">امتحان تاني</button>' +
@@ -1656,7 +1655,7 @@ function startExam(gid, sid) {
   iv = every(function () {
     left--;
     var t = $('#tm');
-    if (t) { var mm = Math.floor(left / 60), ss = left % 60; t.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; }
+    if (t) { var mm = Math.floor(left / 60), ss = left % 60; t.textContent = arNum(mm) + ':' + (ss < 10 ? '٠' : '') + arNum(ss); }
     if (left <= 0) { toast('خلص الوقت', 'bad'); finish(); }
   }, 1000);
   paint();
@@ -1764,7 +1763,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0638';
+  var B='20261213-0641';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
