@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0644">
+<meta name="nafis-build" content="20261213-0712">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -589,12 +589,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0644"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0644"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0644"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0644"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0644"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0644"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0712"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0712"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0712"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0712"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0712"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0712"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -882,7 +882,7 @@ function heroHTML() {
     '<div><h1 class="wordmark">نافس</h1><p class="wordmark-sub">منصة أ/ شريف الدمرداش لنافس</p></div></div>' +
     '<h2 class="hero-title">تدريبات نافس لثالث وسادس ابتدائي</h2>' +
     '<div class="sigline"><span class="rule"></span><span class="nm2">إعداد أ/ شريف الدمرداش</span></div>' +
-    '<p class="hero-line">أسئلة نافس الحقيقية على مهارات المنهج، سبع ألعاب مختلفة، واختبار تجريبي بنفس نمط نافس — كل ده في مكان واحد على الموبايل والكمبيوتر.</p>' +
+    '<p class="hero-line">أسئلة نافس الحقيقية على مهارات المنهج، تسع ألعاب مختلفة، واختبار تجريبي بنفس نمط نافس — كل ده في مكان واحد على الموبايل والكمبيوتر.</p>' +
     '<div class="hero-cta"><a class="btn btn-gold" href="#/grade/g3">ابدأ بثالث ابتدائي</a>' +
     '<a class="btn btn-ghost" href="#/grade/g6">سادس ابتدائي</a>' +
     '<a class="btn btn-ghost" href="#/games">الألعاب 🎮</a></div>' +
@@ -919,15 +919,19 @@ function gamesList() {
     { id: 'wheel', ic: '🎡', n: 'عجلة نافس', d: 'لف العجلة والرقم اللي يطلع هو السؤال', t: 'حظ' },
     { id: 'match', ic: '🔗', n: 'التوصيل', d: 'وصّل الكلمة بمعناها الصح', t: 'مفردات' },
     { id: 'letters', ic: '🔤', n: 'رتّب الحروف', d: 'رتّب الحروف واكتب الكلمة الصح', t: 'مفردات' },
-    { id: 'memory', ic: '🧠', n: 'الذاكرة', d: 'اقلب الكروت ووصل السؤال بإجابته', t: 'تركيز' }
+    { id: 'memory', ic: '🧠', n: 'الذاكرة', d: 'اقلب الكروت ووصل السؤال بإجابته', t: 'تركيز' },
+    { id: 'order', ic: '🔀', n: 'رتّب الكلمات', d: 'رتّب كلمات الإجابة الصح في مكانها', t: 'ترتيب' },
+    { id: 'hunt', ic: '🎣', n: 'صيد الكلمة', d: 'اصطد معنى الكلمة الصح من بين كلمات كتير', t: 'مفردات' }
   ];
 }
 function gamesAvailable(gid, sid) {
   var s = bank(gid, sid);
   var hasShort = s.qs.some(function (q) { return q.q.length < 110; });
+  var quoted = s.qs.filter(function (q) { return /«[^»]{2,40}»/.test(q.q); }).length;
   return gamesList().filter(function (g) {
-    if (g.id === 'match' || g.id === 'letters') return sid === 'vocab';
+    if (g.id === 'letters') return sid === 'vocab';
     if (g.id === 'memory') return hasShort;
+    if (g.id === 'hunt') return quoted >= 10;
     return true;
   });
 }
@@ -938,7 +942,7 @@ function viewHome() {
   return heroHTML() +
     '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-2.webp" alt=""><h2>الصفوف والمهارات</h2><span class="hint">اختر الصف والمهارة وابدأ</span></div>' +
     '<div class="grades">' + D.grades.map(gradeCard).join('') + '</div>' +
-    '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">سبع ألعاب مختلفة على نفس الأسئلة</span></div>' + '<span class="spacer"></span>' +
+    '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">تسع ألعاب مختلفة على نفس الأسئلة</span></div>' + '<span class="spacer"></span>' +
     '<a class="mini" href="#/games">كل الألعاب</a></div>' +
     '<div class="games">' + gl.map(function (g) {
       return '<div class="game" onclick="location.hash=\'#/games\'"><span class="tag nafs">' + esc(g.t) + '</span>' +
@@ -1034,6 +1038,8 @@ function startGame(gid, sid, game) {
   else if (game === 'match') startMatch(gid, sid);
   else if (game === 'letters') startLetters(gid, sid);
   else if (game === 'memory') startMemory(gid, sid);
+  else if (game === 'order') startOrder(gid, sid);
+  else if (game === 'hunt') startHunt(gid, sid);
 }
 
 function endScreen(o) {
@@ -1363,18 +1369,23 @@ function quoted(q) { var m = q.match(/«([^»]{2,40})»/); return m ? m[1] : nul
 /* ---------- ٥) التوصيل ---------- */
 function startMatch(gid, sid) {
   var b = bank(gid, sid);
-  var src = b.qs.filter(function (q) { return quoted(q.q) && q.a.length <= 40; });
+  var src = b.qs.filter(function (q) { return sid === 'vocab' ? (quoted(q.q) && q.a.length <= 40) : q.a.length <= 40; });
   var qs = pick(src.length >= 12 ? src : b.qs, 6);
   var score = 0, correct = 0, done = 0, selL = null, locked = false;
   var st = stageEl();
-  st.innerHTML = '<div class="gamebar"><span class="lbl">🔗 وصّل الكلمة بمعناها</span>' +
+  st.innerHTML = '<div class="gamebar"><span class="lbl">' + (sid === 'vocab' ? '🔗 وصّل الكلمة بمعناها' : '🔗 وصّل السؤال بإجابته') + '</span>' +
     '<span class="pill gold" id="sc">0</span><span class="pill" id="qn">0 / 5</span></div>' +
     '<div class="match"><div class="mcol" id="colL"></div><div class="mcol" id="colR"></div></div>' +
-    '<p style="font-size:12px;color:#4b5b80;font-weight:800;margin:12px 0 0">اضغط كلمة على اليمين، بعدها اضغط معناها على الشمال.</p>';
+    '<p style="font-size:12px;color:#4b5b80;font-weight:800;margin:12px 0 0">' + (sid === 'vocab' ? 'اضغط كلمة على اليمين، بعدها اضغط معناها على الشمال.' : 'اضغط السؤال على اليمين، بعدها اضغط إجابته على الشمال.') + '</p>';
   G.finish = function () { endScreen({ game: 'match', gid: gid, sid: sid, score: score, correct: correct, total: pairs ? pairs.length : 1 }); };
   var L = $('#colL'), R = $('#colR');
   var pairs = qs.map(function (q) {
-    var w = quoted(q.q) || shortQ(q, 24);
+    var w;
+    if (sid === 'vocab') { w = quoted(q.q) || shortQ(q.q, 40); }
+    else {
+      var stem = q.q.replace(/«[^»]*»/g, ' ').replace(/اقرأ:\s*/, ' ').replace(/\s+/g, ' ').trim();
+      w = stem ? shortQ(stem, 70) : (quoted(q.q) || shortQ(q.q, 40));
+    }
     return { w: w, a: q.a, q: q };
   });
   var leftOrder = shuffle(pairs), rightOrder = shuffle(pairs);
@@ -1566,6 +1577,174 @@ function paintBank() {
     '<button id="bnext"' + (BANK.page + 1 < pages ? '' : ' disabled') + '>التالي</button>';
   $('#bprev').onclick = function () { BANK.page--; paintBank(); };
   $('#bnext').onclick = function () { BANK.page++; paintBank(); };
+}
+
+/* ===== محرك الألعاب (٣): رتّب الكلمات، صيد الكلمة ===== */
+function normW(s) { return stripT(s).replace(/\s+/g, ' ').trim(); }
+function wordsOf(s) { return normW(s).split(' ').filter(function (w) { return w.length; }); }
+
+/* ---------- ٨) رتّب الكلمات ---------- */
+function startOrder(gid, sid) {
+  var b = bank(gid, sid);
+  var src = b.qs.filter(function (q) {
+    var w = wordsOf(q.a);
+    return w.length >= 3 && w.length <= 12 && q.a.length <= 120 && !/[0-9٠-٩]/.test(q.a);
+  });
+  var qs = pick(src.length >= 8 ? src : b.qs, 8);
+  var i = 0, score = 0, correct = 0, lives = 3, placed = [], locked = false, tries = 0;
+  var st = stageEl();
+  st.innerHTML = '<div class="gamebar"><span class="lbl">🔀 رتّب كلمات الإجابة</span>' +
+    '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">١ / ٨</span><span class="pill live" id="lv">❤❤❤</span></div>' +
+    '<div class="qbox" id="q"></div>' +
+    '<div class="basket" id="slots" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center;padding:12px">رتّب الكلمات هنا</div>' +
+    '<div class="tray" id="tray" style="grid-template-columns:repeat(auto-fit,minmax(84px,1fr))"></div>' +
+    '<div class="hero-cta" style="margin-top:12px"><button class="btn btn-ghost" id="clr" style="background:#eef3ff;color:#12306e;border-color:#cfdcf7">مسح</button></div>' +
+    '<p style="font-size:12px;color:#4b5b80;font-weight:800;margin:10px 0 0">اضغط الكلمة عشان تنزل تحت، واضغط الكلمة اللي تحت عشان ترجع.</p>';
+  var slots = $('#slots'), tray = $('#tray');
+  G.finish = function () { endScreen({ game: 'order', gid: gid, sid: sid, score: score, correct: correct, total: i || 1 }); };
+
+  function paint() {
+    slots.innerHTML = '';
+    if (!placed.length) { slots.textContent = 'رتّب الكلمات هنا'; }
+    else placed.forEach(function (p) {
+      var el = document.createElement('span');
+      el.className = 'chip'; el.textContent = p.w; el.style.padding = '9px 12px';
+      el.onclick = function () { if (locked) return; placed = placed.filter(function (x) { return x !== p; }); p.btn.disabled = false; p.btn.style.opacity = '1'; paint(); SFX.pop(); };
+      slots.appendChild(el);
+    });
+    slots.className = 'basket';
+  }
+  function round() {
+    placed = []; locked = false; tries = 0;
+    var q = qs[i];
+    $('#sc').textContent = arNum(score); $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
+    $('#lv').textContent = new Array(lives + 1).join('❤') || '—';
+    $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
+    paint();
+    tray.innerHTML = '';
+    shuffle(wordsOf(q.a)).forEach(function (w) {
+      var el = document.createElement('button');
+      el.className = 'chip'; el.textContent = w; el.style.textAlign = 'center';
+      el.onclick = function () {
+        if (locked || el.disabled) return;
+        el.disabled = true; el.style.opacity = '.35';
+        placed.push({ w: w, btn: el }); paint(); SFX.pop();
+        if (placed.length === wordsOf(q.a).length) check(q);
+      };
+      tray.appendChild(el);
+    });
+  }
+  $('#clr').onclick = function () {
+    if (locked) return;
+    placed.forEach(function (p) { p.btn.disabled = false; p.btn.style.opacity = '1'; });
+    placed = []; paint();
+  };
+  function check(q) {
+    var mine = placed.map(function (p) { return p.w; }).join(' ');
+    var ok = normW(mine) === normW(q.a);
+    if (ok) {
+      locked = true; SFX.good(); score += 10; correct++;
+      addAnswer(bankKey(gid, sid), true);
+      slots.style.borderColor = 'var(--green)'; slots.style.background = 'rgba(15,157,88,.08)';
+      $('#sc').textContent = arNum(score);
+      later(function () {
+        slots.style.borderColor = ''; slots.style.background = '';
+        i++; if (i >= qs.length) endScreen({ game: 'order', gid: gid, sid: sid, score: score, correct: correct, total: qs.length }); else round();
+      }, 900);
+    } else {
+      tries++;
+      addAnswer(bankKey(gid, sid), false);
+      SFX.bad();
+      slots.style.borderColor = '#e07b6e'; slots.style.background = 'rgba(192,57,43,.06)';
+      if (tries >= 2) {
+        locked = true;
+        toast('الترتيب الصح: ' + q.a, 'bad');
+        later(function () {
+          slots.style.borderColor = ''; slots.style.background = '';
+          lives--; i++;
+          if (i >= qs.length) endScreen({ game: 'order', gid: gid, sid: sid, score: score, correct: correct, total: qs.length }); else round();
+        }, 1500);
+      } else {
+        later(function () {
+          slots.style.borderColor = ''; slots.style.background = '';
+          placed.forEach(function (p) { p.btn.disabled = false; p.btn.style.opacity = '1'; });
+          placed = []; paint();
+        }, 800);
+      }
+    }
+  }
+  round();
+}
+
+/* ---------- ٩) صيد الكلمة ---------- */
+function startHunt(gid, sid) {
+  var b = bank(gid, sid);
+  function quoteOf(q) { var m = q.q.match(/«([^»]{2,40})»/); return m ? m[1] : null; }
+  var src = b.qs.filter(function (q) { return quoteOf(q) && q.a.length <= 40; });
+  var qs = pick(src.length >= 10 ? src : b.qs, 10);
+  var pool = [];
+  b.qs.forEach(function (q) { var w = quoteOf(q); if (w) pool.push(w); });
+  b.qs.forEach(function (q) { if (q.a.length <= 24) pool.push(q.a); });
+  var i = 0, score = 0, correct = 0, lives = 5, locked = false;
+  var st = stageEl();
+  st.innerHTML = '<div class="gamebar"><span class="lbl">🎣 اصطد الإجابة الصح</span>' +
+    '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">١ / ١٠</span><span class="pill live" id="lv">❤❤❤❤❤</span></div>' +
+    '<div class="qbox" id="q"></div>' +
+    '<div class="basket" id="pond" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;padding:14px;background:#f3f7ff"></div>' +
+    '<p style="font-size:12px;color:#4b5b80;font-weight:800;margin:10px 0 0">اضغط الكلمة الصح — كل غلطة بتنقص محاولة.</p>';
+  var pond = $('#pond');
+  G.finish = function () { endScreen({ game: 'hunt', gid: gid, sid: sid, score: score, correct: correct, total: i || 1 }); };
+  function hud() {
+    $('#sc').textContent = arNum(score);
+    $('#qn').textContent = arNum(i + 1) + ' / ' + arNum(qs.length);
+    $('#lv').textContent = new Array(lives + 1).join('❤') || '—';
+  }
+  function round() {
+    locked = false;
+    var q = qs[i];
+    hud();
+    $('#q').innerHTML = '<span class="cat">' + esc(q.c) + '</span><div>' + esc(q.q) + '</div>';
+    var qw = quoteOf(q);
+    var decoys = [];
+    var used = {};
+    used[normW(q.a)] = 1; if (qw) used[normW(qw)] = 1;
+    shuffle(pool).forEach(function (w) {
+      var n = normW(w);
+      if (decoys.length >= 8 || used[n]) return;
+      used[n] = 1; decoys.push(w);
+    });
+    var chips = shuffle([q.a].concat(decoys));
+    pond.innerHTML = '';
+    chips.forEach(function (w) {
+      var el = document.createElement('button');
+      el.className = 'chip'; el.textContent = w;
+      el.dataset.ok = normW(w) === normW(q.a) ? '1' : '0';
+      el.style.minHeight = '44px';
+      el.onclick = function () { catchIt(el, q); };
+      pond.appendChild(el);
+    });
+  }
+  function catchIt(el, q) {
+    if (locked) return;
+    if (el.dataset.ok === '1') {
+      locked = true; el.style.borderColor = 'var(--green)'; el.style.background = 'rgba(15,157,88,.12)';
+      SFX.good(); score += 10; correct++;
+      addAnswer(bankKey(gid, sid), true);
+      hud();
+      later(function () { i++; if (i >= qs.length) endScreen({ game: 'hunt', gid: gid, sid: sid, score: score, correct: correct, total: qs.length }); else round(); }, 700);
+    } else {
+      SFX.bad(); lives--; score = Math.max(0, score - 2);
+      el.disabled = true; el.style.opacity = '.35';
+      addAnswer(bankKey(gid, sid), false);
+      hud();
+      if (lives <= 0) {
+        locked = true;
+        toast('خلصت المحاولات — الإجابة كانت: ' + q.a, 'bad');
+        later(function () { i++; if (i >= qs.length) endScreen({ game: 'hunt', gid: gid, sid: sid, score: score, correct: correct, total: qs.length }); else { lives = 5; round(); } }, 1400);
+      }
+    }
+  }
+  round();
 }
 
 /* ===== اختبار نافس التجريبي ===== */
@@ -1763,7 +1942,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0644';
+  var B='20261213-0712';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
