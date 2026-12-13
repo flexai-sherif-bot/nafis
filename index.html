@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0717">
+<meta name="nafis-build" content="20261213-0719">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -589,12 +589,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0717"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0717"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0717"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0717"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0717"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0717"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0719"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0719"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0719"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0719"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0719"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0719"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -1374,7 +1374,7 @@ function startMatch(gid, sid) {
   var score = 0, correct = 0, done = 0, selL = null, locked = false;
   var st = stageEl();
   st.innerHTML = '<div class="gamebar"><span class="lbl">' + (sid === 'vocab' ? '🔗 وصّل الكلمة بمعناها' : '🔗 وصّل السؤال بإجابته') + '</span>' +
-    '<span class="pill gold" id="sc">0</span><span class="pill" id="qn">0 / 5</span></div>' +
+    '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">٠ / ٦</span></div>' +
     '<div class="match"><div class="mcol" id="colL"></div><div class="mcol" id="colR"></div></div>' +
     '<p style="font-size:12px;color:#4b5b80;font-weight:800;margin:12px 0 0">' + (sid === 'vocab' ? 'اضغط كلمة على اليمين، بعدها اضغط معناها على الشمال.' : 'اضغط السؤال على اليمين، بعدها اضغط إجابته على الشمال.') + '</p>';
   G.finish = function () { endScreen({ game: 'match', gid: gid, sid: sid, score: score, correct: correct, total: pairs ? pairs.length : 1 }); };
@@ -1383,11 +1383,14 @@ function startMatch(gid, sid) {
     var w;
     if (sid === 'vocab') { w = quoted(q.q) || shortQ(q.q, 40); }
     else {
-      var stem = q.q.replace(/«[^»]*»/g, ' ').replace(/اقرأ:\s*/, ' ').replace(/\s+/g, ' ').replace(/^[\s.،:؛\-]+/, '').trim();
+      var stem = q.q.replace(/«[^»]*»/g, ' ')
+        .replace(/^[\s.،:؛\-]*اق[\u0610-\u061A\u064B-\u065F]*ر[\u0610-\u061A\u064B-\u065F]*أ[\u0610-\u061A\u064B-\u065F]*[\s:：،.\-]*/, '')
+        .replace(/^[\s.،:؛\-]+/, '').replace(/\s+/g, ' ').trim();
       w = stem ? shortQ(stem, 70) : (quoted(q.q) || shortQ(q.q, 40));
     }
     return { w: w, a: q.a, q: q };
   });
+  $('#qn').textContent = '٠ / ' + arNum(pairs.length);
   var leftOrder = shuffle(pairs), rightOrder = shuffle(pairs);
   leftOrder.forEach(function (p) {
     var el = document.createElement('div'); el.className = 'mcard'; el.textContent = p.a; el.dataset.k = p.a;
@@ -1942,7 +1945,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0717';
+  var B='20261213-0719';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
