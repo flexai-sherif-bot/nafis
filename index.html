@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261213-0627">
+<meta name="nafis-build" content="20261213-0633">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -522,6 +522,10 @@ body::before{content:'';position:fixed;inset:-18%;z-index:0;pointer-events:none;
 @keyframes sparkUp{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translateY(-108vh) scale(1);opacity:0}}
 
 @media (max-width:700px){
+  /* شريط التنقّل على الموبايل: صف كامل تحت الهيدر، كل اللينكات ظاهرة، وارتفاع لمس ٤٤px */
+  .topbar{flex-wrap:wrap;row-gap:8px}
+  .nav{order:3;flex:1 1 100%;margin-inline-start:0;justify-content:center;flex-wrap:wrap;overflow:visible}
+  .nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 9px;font-size:12px}
   body::before{animation:none}
   .sparkfield{display:none}
   .hero .spot{display:none}
@@ -575,7 +579,7 @@ html.lite .gcard::after{opacity:.55;animation:none}
     <div class="credits">
       <span>إعداد <b>أ/ شريف الدمرداش</b></span>
       <span>المشرف التربوي <b>أ/ كارم إمبابي</b></span>
-      <span>وكيل المدرسة <b>د/ عبد الرحمن الحداد</b></span>
+      <span>منصة <b>أ/ شريف الدمرداش</b></span>
       <span>مدير المدرسة <b>أ/ سعد الشهراني</b></span>
     </div>
     <div class="copy">منصة نافس — أسئلة نافس لثالث وسادس ابتدائي · كل الأسئلة من بنوك أسئلة مهارات المنهج</div>
@@ -586,12 +590,12 @@ var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading",
 var TOTAL=2513;
 
 </script>
-<script src="assets/q-g3-reading.js?v=20261213-0627"></script>
-<script src="assets/q-g3-taste.js?v=20261213-0627"></script>
-<script src="assets/q-g3-vocab.js?v=20261213-0627"></script>
-<script src="assets/q-g6-reading.js?v=20261213-0627"></script>
-<script src="assets/q-g6-analysis.js?v=20261213-0627"></script>
-<script src="assets/q-g6-vocab.js?v=20261213-0627"></script>
+<script src="assets/q-g3-reading.js?v=20261213-0633"></script>
+<script src="assets/q-g3-taste.js?v=20261213-0633"></script>
+<script src="assets/q-g3-vocab.js?v=20261213-0633"></script>
+<script src="assets/q-g6-reading.js?v=20261213-0633"></script>
+<script src="assets/q-g6-analysis.js?v=20261213-0633"></script>
+<script src="assets/q-g6-vocab.js?v=20261213-0633"></script>
 <script>
 /* ===== نواة المنصة ===== */
 var D = { meta: { total: 0 }, grades: [] };
@@ -888,9 +892,9 @@ function heroHTML() {
     '</section>' +
     '<div class="stats">' +
     '<div class="stat"><b>' + totalQs().toLocaleString('ar-EG') + '</b><span>سؤال نافس</span></div>' +
-    '<div class="stat"><b>6</b><span>مهارات</span></div>' +
-    '<div class="stat"><b>2</b><span>صفوف دراسية</span></div>' +
-    '<div class="stat"><b>7</b><span>ألعاب متنوعة</span></div>' +
+    '<div class="stat"><b>٦</b><span>مهارات</span></div>' +
+    '<div class="stat"><b>٢</b><span>صفوف دراسية</span></div>' +
+    '<div class="stat"><b>٧</b><span>ألعاب متنوعة</span></div>' +
     '</div>';
 }
 function gradeCard(g) {
@@ -1759,7 +1763,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261213-0627';
+  var B='20261213-0633';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
