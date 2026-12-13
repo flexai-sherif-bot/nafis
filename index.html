@@ -882,7 +882,7 @@ function heroHTML() {
     '<div><h1 class="wordmark">نافس</h1><p class="wordmark-sub">منصة أ/ شريف الدمرداش لنافس</p></div></div>' +
     '<h2 class="hero-title">تدريبات نافس لثالث وسادس ابتدائي</h2>' +
     '<div class="sigline"><span class="rule"></span><span class="nm2">إعداد أ/ شريف الدمرداش</span></div>' +
-    '<p class="hero-line">أسئلة نافس الحقيقية على مهارات المنهج، تسع ألعاب مختلفة، واختبار تجريبي بنفس نمط نافس — كل ده في مكان واحد على الموبايل والكمبيوتر.</p>' +
+    '<p class="hero-line">أسئلة نافس الحقيقية على مهارات المنهج، حتى تسع ألعاب مختلفة، واختبار تجريبي بنفس نمط نافس — كل ده في مكان واحد على الموبايل والكمبيوتر.</p>' +
     '<div class="hero-cta"><a class="btn btn-gold" href="#/grade/g3">ابدأ بثالث ابتدائي</a>' +
     '<a class="btn btn-ghost" href="#/grade/g6">سادس ابتدائي</a>' +
     '<a class="btn btn-ghost" href="#/games">الألعاب 🎮</a></div>' +
@@ -893,8 +893,8 @@ function heroHTML() {
     '<div class="stats">' +
     '<div class="stat"><b>' + totalQs().toLocaleString('ar-EG') + '</b><span>سؤال نافس</span></div>' +
     '<div class="stat"><b>' + arNum(D.grades.reduce(function (n, g) { return n + g.skills.length; }, 0)) + '</b><span>مهارات</span></div>' +
-    '<div class="stat"><b>٢</b><span>صفوف دراسية</span></div>' +
-    '<div class="stat"><b>٧</b><span>ألعاب متنوعة</span></div>' +
+    '<div class="stat"><b>' + arNum(D.grades.length) + '</b><span>صفوف دراسية</span></div>' +
+    '<div class="stat"><b>' + arNum(gamesList().length) + '</b><span>ألعاب متنوعة</span></div>' +
     '</div>';
 }
 function gradeCard(g) {
@@ -942,7 +942,7 @@ function viewHome() {
   return heroHTML() +
     '<div class="sec"><img class="seckid" src="assets/img/teacher-2.webp" alt=""><h2>الصفوف والمهارات</h2><span class="hint">اختر الصف والمهارة وابدأ</span></div>' +
     '<div class="grades">' + D.grades.map(gradeCard).join('') + '</div>' +
-    '<div class="sec"><img class="seckid" src="assets/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">تسع ألعاب مختلفة على نفس الأسئلة</span></div>' + '<span class="spacer"></span>' +
+    '<div class="sec"><img class="seckid" src="assets/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">حتى تسع ألعاب مختلفة على نفس الأسئلة</span></div>' + '<span class="spacer"></span>' +
     '<a class="mini" href="#/games">كل الألعاب</a></div>' +
     '<div class="games">' + gl.map(function (g) {
       return '<div class="game" onclick="location.hash=\'#/games\'"><span class="tag nafs">' + esc(g.t) + '</span>' +
