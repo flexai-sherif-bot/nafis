@@ -654,7 +654,7 @@ function tone(freq, dur, type, vol, delay) {
   o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
 }
 /* ---- التعزيز الصوتي: عبارات تشجيع حقيقية بصوت المعلم ---- */
-var SND_BASE = 'https://flexai-sherif-bot.github.io/lughati-games/sounds/';
+var SND_BASE = 'assets/sounds/';
 var PRAISE = [];
 (function () { for (var i = 3; i <= 26; i++) PRAISE.push(SND_BASE + 'extra' + (i < 10 ? '0' : '') + i + '.mp3'); })();
 var _clips = {};
@@ -786,7 +786,7 @@ function render() {
   if (v.name === 'bank') bindBank();
 }
 /* خلفية تعليمية لكل صفحة */
-var BG_DESK = 'url(https://flexai-sherif-bot.github.io/lughati-games/img/login-bg-desktop.webp)';
+var BG_DESK = 'url(assets/img/login-bg-desktop.webp)';
 function paintBG() {
   var el = $('#pagebg'); if (!el) return;
   var n = VIEW.name, img = BG_DESK, pos = 'center 38%';
@@ -887,8 +887,8 @@ function heroHTML() {
     '<a class="btn btn-ghost" href="#/grade/g6">سادس ابتدائي</a>' +
     '<a class="btn btn-ghost" href="#/games">الألعاب 🎮</a></div>' +
     '</div>' +
-    '<div class="hero-figure"><img class="hero-scene" src="https://flexai-sherif-bot.github.io/lughati-games/img/login-bg-desktop.webp" alt="أ/ شريف الدمرداش">' +
-    '<img class="hero-kid" src="https://flexai-sherif-bot.github.io/lughati-games/img/kid-boy.webp" alt=""></div>' +
+    '<div class="hero-figure"><img class="hero-scene" src="assets/img/login-bg-desktop.webp" alt="أ/ شريف الدمرداش">' +
+    '<img class="hero-kid" src="assets/img/kid-boy.webp" alt=""></div>' +
     '</section>' +
     '<div class="stats">' +
     '<div class="stat"><b>' + totalQs().toLocaleString('ar-EG') + '</b><span>سؤال نافس</span></div>' +
@@ -899,7 +899,7 @@ function heroHTML() {
 }
 function gradeCard(g) {
   var qn = 0; g.skills.forEach(function (s) { qn += s.count; });
-  return '<div class="gcard"><h3><img class="gkid" src="https://flexai-sherif-bot.github.io/lughati-games/img/' + (g.id === 'g3' ? 'kid-boy' : 'kid-check') + '.webp" alt=""> ' + esc(g.name) + '</h3>' +
+  return '<div class="gcard"><h3><img class="gkid" src="assets/img/' + (g.id === 'g3' ? 'kid-boy' : 'kid-check') + '.webp" alt=""> ' + esc(g.name) + '</h3>' +
     '<p class="gsum">' + arNum(g.skills.length) + ' مهارات · ' + qn.toLocaleString('ar-EG') + ' سؤال</p>' +
     g.skills.map(function (s) {
       return '<div class="skill"><span class="ic">' + s.icon + '</span>' +
@@ -940,15 +940,15 @@ function gamesAvailable(gid, sid) {
 function viewHome() {
   var gl = gamesList();
   return heroHTML() +
-    '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-2.webp" alt=""><h2>الصفوف والمهارات</h2><span class="hint">اختر الصف والمهارة وابدأ</span></div>' +
+    '<div class="sec"><img class="seckid" src="assets/img/teacher-2.webp" alt=""><h2>الصفوف والمهارات</h2><span class="hint">اختر الصف والمهارة وابدأ</span></div>' +
     '<div class="grades">' + D.grades.map(gradeCard).join('') + '</div>' +
-    '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">تسع ألعاب مختلفة على نفس الأسئلة</span></div>' + '<span class="spacer"></span>' +
+    '<div class="sec"><img class="seckid" src="assets/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">تسع ألعاب مختلفة على نفس الأسئلة</span></div>' + '<span class="spacer"></span>' +
     '<a class="mini" href="#/games">كل الألعاب</a></div>' +
     '<div class="games">' + gl.map(function (g) {
       return '<div class="game" onclick="location.hash=\'#/games\'"><span class="tag nafs">' + esc(g.t) + '</span>' +
         '<span class="gi">' + g.ic + '</span><b>' + esc(g.n) + '</b><p>' + esc(g.d) + '</p></div>';
     }).join('') + '</div>' +
-    '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/cartoon2.webp" alt=""><h2>بنك الأسئلة والاختبار</h2></div>' +
+    '<div class="sec"><img class="seckid" src="assets/img/cartoon2.webp" alt=""><h2>بنك الأسئلة والاختبار</h2></div>' +
     '<div class="tiles">' +
     '<div class="tile" onclick="location.hash=\'#/bank\'"><b>📚 بنك أسئلة نافس</b><span>تصفح وابحث في كل الأسئلة مع الإجابة والتفسير</span></div>' +
     '<div class="tile" onclick="location.hash=\'#/exam\'"><b>📝 اختبار نافس تجريبي</b><span>٢٠ سؤال بمؤقّت ونتيجة ومراجعة</span></div>' +
@@ -960,7 +960,7 @@ function viewHome() {
 function viewGrade(gid) {
   var g = grade(gid); if (!g) return viewHome();
   var other = gid === 'g3' ? 'g6' : 'g3';
-  return '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/' + (g.id === 'g3' ? 'kid-boy' : 'kid-check') + '.webp" alt=""><h2>' + esc(g.name) + ' — مهارات نافس</h2><span class="spacer"></span>' +
+  return '<div class="sec"><img class="seckid" src="assets/img/' + (g.id === 'g3' ? 'kid-boy' : 'kid-check') + '.webp" alt=""><h2>' + esc(g.name) + ' — مهارات نافس</h2><span class="spacer"></span>' +
     '<a class="mini" href="#/grade/' + other + '">' + esc(grade(other).name) + ' ←</a></div>' +
     '<div class="grades">' + gradeCard(g) + '</div>' +
     '<div class="sec"><h2>ألعاب ' + esc(g.name) + '</h2></div>' +
@@ -980,7 +980,7 @@ function viewGames(gid, sid) {
     '<select id="pg">' + D.grades.map(function (g) { return '<option value="' + g.id + '"' + (g.id === gid ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join('') + '</select>' +
     '<select id="ps">' + grade(gid).skills.map(function (s) { return '<option value="' + s.id + '"' + (s.id === sid ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' +
     '</div>';
-  var html = '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">' + esc(bankLabel(gid, sid)) + '</span></div>' +
+  var html = '<div class="sec"><img class="seckid" src="assets/img/teacher-1.webp" alt=""><h2>الألعاب</h2><span class="hint">' + esc(bankLabel(gid, sid)) + '</span></div>' +
     '<div class="panel" style="margin-bottom:14px">' + picker +
     '<p style="margin:0;font-size:13px;font-weight:800;color:#4b5b80">' + bank(gid, sid).count.toLocaleString('ar-EG') + ' سؤال متاح · ' + arNum(avail.length) + ' لعبة</p></div>' +
     '<div class="banner"><img src="' + CLASSROOM + '" alt="فصل دراسي"><div class="cap">اختر الصف والمهارة… وكل لعبة بتسحب أسئلة جديدة من البنك كله كل مرة</div></div>' +
@@ -1543,7 +1543,7 @@ function viewBank(gid, sid) {
   if (sid) BANK.sid = sid;
   if (!bank(BANK.gid, BANK.sid)) { BANK.gid = 'g3'; BANK.sid = 'reading'; }
   var b = bank(BANK.gid, BANK.sid);
-  return '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/cartoon2.webp" alt=""><h2>بنك أسئلة نافس</h2><span class="hint">' + totalQs().toLocaleString('ar-EG') + ' سؤال في المنصة</span></div>' +
+  return '<div class="sec"><img class="seckid" src="assets/img/cartoon2.webp" alt=""><h2>بنك أسئلة نافس</h2><span class="hint">' + totalQs().toLocaleString('ar-EG') + ' سؤال في المنصة</span></div>' +
     '<div class="panel"><div class="filters">' +
     '<select id="bg">' + D.grades.map(function (g) { return '<option value="' + g.id + '"' + (g.id === BANK.gid ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join('') + '</select>' +
     '<select id="bs">' + grade(BANK.gid).skills.map(function (s) { return '<option value="' + s.id + '"' + (s.id === BANK.sid ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' +
@@ -1753,7 +1753,7 @@ function startHunt(gid, sid) {
 /* ===== اختبار نافس التجريبي ===== */
 function viewExam(gid, sid) {
   if (!gid) {
-    var html = '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-2.webp" alt=""><h2>اختبار نافس تجريبي</h2><span class="hint">٢٠ سؤال · ٢٠ دقيقة · نتيجة ومراجعة</span></div><div class="grades">';
+    var html = '<div class="sec"><img class="seckid" src="assets/img/teacher-2.webp" alt=""><h2>اختبار نافس تجريبي</h2><span class="hint">٢٠ سؤال · ٢٠ دقيقة · نتيجة ومراجعة</span></div><div class="grades">';
     D.grades.forEach(function (g) {
       html += '<div class="gcard"><h3>' + (g.id === 'g3' ? '🧒' : '🎓') + ' ' + esc(g.name) + '</h3>' +
         '<p class="gsum">اختار مهارة واحدة أو امتحان شامل</p>' +
@@ -1766,7 +1766,7 @@ function viewExam(gid, sid) {
     });
     return html + '</div>';
   }
-  return '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/teacher-2.webp" alt=""><h2>اختبار نافس</h2><span class="hint">' + (sid ? esc(bankLabel(gid, sid)) : esc(grade(gid).name) + ' — شامل') + '</span>' +
+  return '<div class="sec"><img class="seckid" src="assets/img/teacher-2.webp" alt=""><h2>اختبار نافس</h2><span class="hint">' + (sid ? esc(bankLabel(gid, sid)) : esc(grade(gid).name) + ' — شامل') + '</span>' +
     '<span class="spacer"></span><a class="mini" href="#/exam">← اختيار تاني</a></div>' +
     '<div class="panel" id="stage"><div class="result"><div class="sub">جاري تجهيز الاختبار…</div></div></div>';
 }
@@ -1858,7 +1858,7 @@ function viewStats() {
     return '<div class="rev"><b>' + esc(k.replace('exam-', 'اختبار ').replace('shooter', 'التصويب').replace('drag', 'اسحب وأفلت').replace('speed', 'السرعة').replace('wheel', 'العجلة').replace('match', 'التوصيل').replace('letters', 'الحروف').replace('memory', 'الذاكرة')) + '</b>' +
       '<div class="why">' + g.plays + ' مرة · أفضل نتيجة ' + g.best + '</div></div>';
   }).join('');
-  return '<div class="sec"><img class="seckid" src="https://flexai-sherif-bot.github.io/lughati-games/img/cartoon3.webp" alt=""><h2>تقدمي</h2><span class="hint">محفوظ على جهازك</span><span class="spacer"></span>' +
+  return '<div class="sec"><img class="seckid" src="assets/img/cartoon3.webp" alt=""><h2>تقدمي</h2><span class="hint">محفوظ على جهازك</span><span class="spacer"></span>' +
     '<button class="mini" onclick="if(confirm(\'تصفير التقدم؟\')){localStorage.removeItem(\'' + KEY + '\');render();}">تصفير</button></div>' +
     '<div class="grades"><div class="gcard"><h3>📊 دقة الإجابة</h3><p class="gsum">نسبة الإجابات الصح في كل مهارة</p>' + rows + '</div>' +
     '<div class="gcard"><h3>🎮 الألعاب</h3><p class="gsum">مرات اللعب وأفضل نتيجة</p>' + (gm || '<div class="rev">لسه ملعبتش ألعاب.</div>') + '</div></div>';
