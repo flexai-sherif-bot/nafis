@@ -913,14 +913,14 @@ function gradeCard(g) {
 }
 function gamesList() {
   return [
-    { id: 'shooter', ic: '🎯', n: 'التصويب المتحرك', d: 'الكلمات بتتحرك على الشاشة وانت بتصوّب على الإجابة الصح', t: 'متحرك' },
-    { id: 'drag', ic: '🧺', n: 'اسحب وأفلت', d: 'اسحب الإجابة الصح وحطها في السلة', t: 'لمس' },
+    { id: 'shooter', ic: '🎯', n: 'التصويب المتحرك', d: 'الكلمات بتتحرك على الشاشة وانت بتصوّب على الإجابة الصحيحةيحة', t: 'متحرك' },
+    { id: 'drag', ic: '🧺', n: 'اسحب وأفلت', d: 'اسحب الإجابة الصحيحة وحطها في السلة', t: 'لمس' },
     { id: 'speed', ic: '⚡', n: 'تحدي السرعة', d: 'دقيقة واحدة وأكبر عدد من الإجابات الصح', t: 'وقت' },
     { id: 'wheel', ic: '🎡', n: 'عجلة نافس', d: 'لف العجلة والرقم اللي يطلع هو السؤال', t: 'حظ' },
     { id: 'match', ic: '🔗', n: 'التوصيل', d: 'وصّل الكلمة بمعناها الصح', t: 'مفردات' },
     { id: 'letters', ic: '🔤', n: 'رتّب الحروف', d: 'رتّب الحروف واكتب الكلمة الصح', t: 'مفردات' },
     { id: 'memory', ic: '🧠', n: 'الذاكرة', d: 'اقلب الكروت ووصل السؤال بإجابته', t: 'تركيز' },
-    { id: 'order', ic: '🔀', n: 'رتّب الكلمات', d: 'رتّب كلمات الإجابة الصح في مكانها', t: 'ترتيب' },
+    { id: 'order', ic: '🔀', n: 'رتّب الكلمات', d: 'رتّب كلمات الإجابة الصحيحة في مكانها', t: 'ترتيب' },
     { id: 'hunt', ic: '🎣', n: 'صيد الكلمة', d: 'اصطد معنى الكلمة الصح من بين كلمات كتير', t: 'مفردات' }
   ];
 }
@@ -1012,7 +1012,7 @@ function viewPlay(gid, sid, game) {
     '<div class="panel" id="stage"></div>';
 }
 function gameName(id) {
-  var m = { shooter: 'التصويب المتحرك', drag: 'اسحب وأفلت', speed: 'تحدي السرعة', wheel: 'عجلة نافس', match: 'التوصيل', letters: 'رتّب الحروف', memory: 'الذاكرة' };
+  var m = { shooter: 'التصويب المتحرك', drag: 'اسحب وأفلت', speed: 'تحدي السرعة', wheel: 'عجلة نافس', match: 'التوصيل', letters: 'رتّب الحروف', memory: 'الذاكرة', order: 'رتّب الكلمات', hunt: 'صيد الكلمة' };
   return m[id] || 'لعبة';
 }
 
@@ -1060,7 +1060,7 @@ function endScreen(o) {
     html += '<div class="review">' + o.review.map(function (r) {
       return '<div class="rev"><b>' + esc(r.q) + '</b><div class="' + (r.ok ? 'ok' : 'bad') + '">' +
         (r.ok ? '✔ إجابتك: ' : '✘ إجابتك: ') + esc(r.mine) + '</div>' +
-        (r.ok ? '' : '<div class="ok">الإجابة الصح: ' + esc(r.right) + '</div>') +
+        (r.ok ? '' : '<div class="ok">الإجابة الصحيحة: ' + esc(r.right) + '</div>') +
         '<div class="why">' + esc(r.why || '') + '</div></div>';
     }).join('') + '</div>';
   }
@@ -1073,7 +1073,7 @@ function startShooter(gid, sid) {
   var b = bank(gid, sid);
   var qs = pick(b.qs, 15), i = 0, score = 0, correct = 0, lives = 1;
   var st = stageEl();
-  st.innerHTML = '<div class="gamebar"><span class="lbl">🎯 صوّب على الإجابة الصح</span>' +
+  st.innerHTML = '<div class="gamebar"><span class="lbl">🎯 صوّب على الإجابة الصحيحة</span>' +
     '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">١ / ١٠</span><span class="pill live" id="lv">❤❤❤</span></div>' +
     '<div class="qbox" id="q"></div>' +
     '<div class="arena" id="arena"><div class="grid"></div>' +
@@ -1182,7 +1182,7 @@ function startDrag(gid, sid) {
   var b = bank(gid, sid);
   var qs = pick(b.qs, 15), i = 0, score = 0, correct = 0;
   var st = stageEl();
-  st.innerHTML = '<div class="gamebar"><span class="lbl">🧺 اسحب الإجابة الصح للسلة</span>' +
+  st.innerHTML = '<div class="gamebar"><span class="lbl">🧺 اسحب الإجابة الصحيحة للسلة</span>' +
     '<span class="pill gold" id="sc">0</span><span class="pill" id="qn">1 / 15</span></div>' +
     '<div class="qbox" id="q"></div>' +
     '<div class="basket" id="basket">حط الإجابة هنا</div>' +
@@ -1690,7 +1690,7 @@ function startHunt(gid, sid) {
   b.qs.forEach(function (q) { if (q.a.length <= 24) pool.push(q.a); });
   var i = 0, score = 0, correct = 0, lives = 5, locked = false;
   var st = stageEl();
-  st.innerHTML = '<div class="gamebar"><span class="lbl">🎣 اصطد الإجابة الصح</span>' +
+  st.innerHTML = '<div class="gamebar"><span class="lbl">🎣 اصطد الإجابة الصحيحة</span>' +
     '<span class="pill gold" id="sc">٠</span><span class="pill" id="qn">١ / ١٠</span><span class="pill live" id="lv">❤❤❤❤❤</span></div>' +
     '<div class="qbox" id="q"></div>' +
     '<div class="basket" id="pond" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;padding:14px;background:#f3f7ff"></div>' +
@@ -1828,7 +1828,7 @@ function startExam(gid, sid) {
       '<a class="btn btn-ghost" style="background:#eef3ff;color:#12306e;border-color:#cfdcf7" href="#/bank/' + gid + '/' + (sid || 'reading') + '">راجع الأسئلة</a></div></div>' +
       '<div class="review">' + review.map(function (r) {
         return '<div class="rev"><b>' + esc(r.q) + '</b><div class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✔ ' : '✘ ') + esc(r.mine) + '</div>' +
-          (r.ok ? '' : '<div class="ok">الإجابة الصح: ' + esc(r.right) + '</div>') +
+          (r.ok ? '' : '<div class="ok">الإجابة الصحيحة: ' + esc(r.right) + '</div>') +
           '<div class="why">' + esc(r.why || '') + '</div></div>';
       }).join('') + '</div>';
     if (score >= 80) { SFX.win(); confetti(); } else { praise(); }
