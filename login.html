@@ -91,6 +91,18 @@ button[disabled]{opacity:.6;cursor:wait}
   .card{background:linear-gradient(160deg,#16264e,#0a1330);backdrop-filter:none;
         box-shadow:0 22px 54px rgba(0,0,0,.6),inset 0 0 44px rgba(255,216,77,.07)}
 }
+/* ===== مراجعة ١٤/١٢: رسومات الأطفال تحت الكارت على الموبايل + زر إظهار كلمة السر ===== */
+.pw{position:relative}
+.pw input{padding-left:86px}
+.pw .pe{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:9px 13px;
+  border-radius:11px;background:rgba(255,216,77,.16);color:#ffd84d;border:1.5px solid rgba(255,216,77,.5);
+  font-size:12.5px;font-weight:800;box-shadow:none;overflow:visible}
+.pw .pe:hover{transform:translateY(-50%);background:rgba(255,216,77,.28);box-shadow:none}
+.pw .pe:active{transform:translateY(-50%) scale(.98)}
+@media(max-width:600px){
+  .mobkids{order:2;margin-top:10px;margin-bottom:0}
+  .mobkids img{width:clamp(48px,13vw,66px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -118,7 +130,10 @@ button[disabled]{opacity:.6;cursor:wait}
     <p class="role">تدريبات واختبارات نافس — أسئلة على مستوى الاختبار</p>
     <form id="f" autocomplete="off">
       <label for="p">كلمة السر</label>
-      <input id="p" type="password" autocomplete="current-password" required autofocus>
+      <div class="pw">
+        <input id="p" type="password" autocomplete="current-password" required autofocus>
+        <button type="button" class="pe" id="pe" aria-label="إظهار كلمة السر" aria-pressed="false">إظهار</button>
+      </div>
       <button id="b" type="submit">دخول</button>
     </form>
     <div class="msg" id="m"></div>
@@ -128,6 +143,16 @@ button[disabled]{opacity:.6;cursor:wait}
 <script>
 (function () {
   var KEY = 'nafis_ok_v1', TTL = 60 * 60 * 1000;
+  var peEl = document.getElementById('pe'), pEl = document.getElementById('p');
+  if (peEl && pEl) {
+    peEl.addEventListener('click', function () {
+      var show = pEl.type === 'password';
+      pEl.type = show ? 'text' : 'password';
+      peEl.textContent = show ? 'إخفاء' : 'إظهار';
+      peEl.setAttribute('aria-pressed', show ? 'true' : 'false');
+      pEl.focus();
+    });
+  }
   var OK = ["612d8026dde179b4122a5bb6a2c452156e363d29d0029eb444d67e5d339fd7c4",
             "e0bc60c82713f64ef8a57c0c40d02ce24fd0141d5cc3086259c19b1e62a62bea"];
   function hex(buf) { var b = new Uint8Array(buf), o = ''; for (var i = 0; i < b.length; i++) { var h = b[i].toString(16); o += h.length < 2 ? '0' + h : h; } return o; }
