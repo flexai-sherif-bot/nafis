@@ -49,3 +49,21 @@
   .nb{height:44px;font-size:14px;border-radius:11px}
   .nb-bar input{flex:1 1 100%}
 }
+/* ===== إصلاح: زرار «السؤال التالي» كان مقطوع على الشاشات القصيرة (١٣٦٦×٧٦٨) ===== */
+/* يُضاف في آخر assets/board.css — لا يمسّ أي قاعدة قائمة، ويلغي نفسه فوق ٨٢٠px ارتفاعًا */
+@media (min-width:900px) and (max-height:820px){
+  .nb-qtop{margin-bottom:6px}
+  .nb-qbox{padding:12px 16px;margin-bottom:10px}
+  .nb-qwrap .opts{gap:7px}
+  .nb-qwrap .opt{padding:12px 16px}
+  .nb-acts{margin-top:8px}
+}
+
+/* شاشات أقصر من ٧٦٠px (مثل ١٢٨٠×٧٢٠): نفس الفكرة بمسافات أضيق */
+@media (min-width:900px) and (max-height:760px){
+  .nb-qbox{line-height:1.85;padding:10px 14px;margin-bottom:8px}
+  .nb-qwrap .opt{padding:10px 14px}
+  .nb-why{padding:10px 13px;line-height:1.7;margin-top:8px}
+  .nb-qtop{margin-bottom:4px}
+  .nb-acts{margin-top:6px}
+}
