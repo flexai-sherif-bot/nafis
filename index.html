@@ -579,6 +579,7 @@ html.lite .gcard::after{opacity:.55;animation:none}
   background:linear-gradient(180deg,rgba(3,15,58,.74) 0%,rgba(6,26,77,.52) 42%,rgba(3,15,58,.8) 100%)}
 @media(max-width:700px){#pagebg{opacity:.45}}
 </style>
+<link rel="stylesheet" href="assets/board.css">
 </head>
 <body>
 <div id="pagebg" aria-hidden="true"></div>
@@ -794,6 +795,7 @@ function render() {
   else if (v.name === 'games') app.innerHTML = viewGames(v.args[0], v.args[1]);
   else if (v.name === 'play') app.innerHTML = viewPlay(v.args[0], v.args[1], v.args[2]);
   else if (v.name === 'bank') app.innerHTML = viewBank(v.args[0], v.args[1]);
+  else if (v.name === 'board') app.innerHTML = viewBoard(v.args[0], v.args[1]);
   else if (v.name === 'exam') app.innerHTML = viewExam(v.args[0], v.args[1]);
   else if (v.name === 'stats') app.innerHTML = viewStats();
   else app.innerHTML = viewHome();
@@ -807,6 +809,7 @@ function render() {
   }
   if (v.name === 'exam' && v.args[0]) startExam(v.args[0], v.args[1]);
   if (v.name === 'bank') bindBank();
+  if (v.name === 'board') startBoard(v.args[0], v.args[1]);
 }
 /* خلفية تعليمية لكل صفحة */
 var BG_DESK = 'url(assets/img/login-bg-desktop.webp)';
@@ -928,9 +931,10 @@ function gradeCard(g) {
       return '<div class="skill"><span class="ic">' + s.icon + '</span>' +
         '<span class="nm"><b>' + esc(s.name) + '</b><i>' + s.count.toLocaleString('ar-EG') + ' سؤال</i></span>' +
         '<span class="acts">' +
-        '<a class="mini gold" href="#/play/' + g.id + '/' + s.id + '/speed">العب</a>' +
+        '<a class="mini gold" href="#/board/' + g.id + '/' + s.id + '">ابدأ الأسئلة</a>' +
         '<a class="mini" href="#/exam/' + g.id + '/' + s.id + '">اختبار</a>' +
         '<a class="mini" href="#/bank/' + g.id + '/' + s.id + '">الأسئلة</a>' +
+        '<a class="mini" href="#/games/' + g.id + '/' + s.id + '">ألعاب</a>' +
         '</span></div>';
     }).join('') + '</div>';
 }
@@ -986,11 +990,11 @@ function viewGrade(gid) {
   return '<div class="sec"><img class="seckid" src="assets/img/' + (g.id === 'g3' ? 'kid-boy' : 'kid-check') + '.webp" alt=""><h2>' + esc(g.name) + ' — مهارات نافس</h2><span class="spacer"></span>' +
     '<a class="mini" href="#/grade/' + other + '">' + esc(grade(other).name) + ' ←</a></div>' +
     '<div class="grades">' + gradeCard(g) + '</div>' +
-    '<div class="sec"><h2>ألعاب ' + esc(g.name) + '</h2></div>' +
+    '<div class="sec"><h2>مهارات ' + esc(g.name) + ' — لوحة الأرقام</h2><span class="hint">اختر المهارة، بعدها اختر رقم السؤال</span></div>' +
     '<div class="games">' + g.skills.map(function (s) {
-      return '<div class="game" onclick="location.hash=\'#/games/' + g.id + '/' + s.id + '\'">' +
-        '<span class="tag">' + s.icon + ' ' + esc(s.name) + '</span>' +
-        '<span class="gi">🎮</span><b>العب ' + esc(s.name) + '</b><p>' + s.count.toLocaleString('ar-EG') + ' سؤال · ' + arNum(gamesAvailable(g.id, s.id).length) + ' ألعاب</p></div>';
+      return '<div class="game" onclick="location.hash=\'#/board/' + g.id + '/' + s.id + '\'">' +
+        '<span class="tag nafs">' + s.icon + ' أرقام</span>' +
+        '<span class="gi">🔢</span><b>' + esc(s.name) + '</b><p>' + s.count.toLocaleString('ar-EG') + ' سؤال · اختر رقمًا يظهر لك سؤاله</p></div>';
     }).join('') + '</div>';
 }
 
@@ -1981,5 +1985,6 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
   }catch(e){}
 })();
 </script>
+<script src="assets/board.js"></script>
 </body>
 </html>
