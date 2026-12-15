@@ -120,6 +120,12 @@
       }).join('') + '</div>' +
       '<div id="nbwhy"></div>' +
       '<div class="nb-acts" id="nbacts"></div>' +
+      '<div class="sg-credits" style="margin-top:14px">' +
+        '<span class="sg-cred-main">إعداد أ/ شريف الدمرداش</span>' +
+        '<span>المشرف التربوي أ/ كارم إمبابي</span>' +
+        '<span>وكيل المدرسة: د/ عبد الرحمن الحداد</span>' +
+        '<span>مدير المدرسة: أ/ سعد الشهراني</span>' +
+      '</div>' +
       '</div>';
     st.innerHTML = html;
     document.getElementById('nbb').onclick = back;

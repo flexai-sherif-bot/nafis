@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261215-1125">
+<meta name="nafis-build" content="20261215-1140">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -580,6 +580,7 @@ html.lite .gcard::after{opacity:.55;animation:none}
 @media(max-width:700px){#pagebg{opacity:.45}}
 </style>
 <link rel="stylesheet" href="assets/board.css">
+<link rel="stylesheet" href="assets/wheel.css">
 </head>
 <body>
 <div id="pagebg" aria-hidden="true"></div>
@@ -593,6 +594,7 @@ html.lite .gcard::after{opacity:.55;animation:none}
     <a href="#/games" data-r="games">الألعاب</a>
     <a href="#/bank" data-r="bank">بنك الأسئلة</a>
     <a href="#/exam" data-r="exam">اختبار نافس</a>
+    <a href="#/wheel" data-r="wheel">العجلة</a>
     <a href="#/stats" data-r="stats">تقدمي</a>
   </nav>
   <button class="sndbtn" id="snd" title="الصوت">🔊</button>
@@ -600,10 +602,11 @@ html.lite .gcard::after{opacity:.55;animation:none}
 <div class="wrap">
   <main id="app"></main>
   <footer class="foot">
-    <div class="credits">
-      <span>المشرف التربوي <b>أ/ كارم إمبابي</b></span>
-      <span>منصة <b>أ/ شريف الدمرداش</b></span>
-      <span>مدير المدرسة <b>أ/ سعد الشهراني</b></span>
+    <div class="credits sg-credits">
+      <span class="sg-cred-main">إعداد أ/ شريف الدمرداش</span>
+      <span>المشرف التربوي أ/ كارم إمبابي</span>
+      <span>وكيل المدرسة: د/ عبد الرحمن الحداد</span>
+      <span>مدير المدرسة: أ/ سعد الشهراني</span>
     </div>
     <div class="copy">منصة نافس — أسئلة نافس لثالث وسادس ابتدائي · كل الأسئلة من بنوك أسئلة مهارات المنهج</div>
   </footer>
@@ -797,6 +800,7 @@ function render() {
   else if (v.name === 'bank') app.innerHTML = viewBank(v.args[0], v.args[1]);
   else if (v.name === 'board') app.innerHTML = viewBoard(v.args[0], v.args[1]);
   else if (v.name === 'exam') app.innerHTML = viewExam(v.args[0], v.args[1]);
+  else if (v.name === 'wheel') app.innerHTML = viewWheel();
   else if (v.name === 'stats') app.innerHTML = viewStats();
   else app.innerHTML = viewHome();
   paintNav();
@@ -810,6 +814,7 @@ function render() {
   if (v.name === 'exam' && v.args[0]) startExam(v.args[0], v.args[1]);
   if (v.name === 'bank') bindBank();
   if (v.name === 'board') startBoard(v.args[0], v.args[1]);
+  if (v.name === 'wheel') startWheel();
 }
 /* خلفية تعليمية لكل صفحة */
 var BG_DESK = 'url(assets/img/login-bg-desktop.webp)';
@@ -1972,7 +1977,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261215-1125';
+  var B='20261215-1140';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
@@ -1985,6 +1990,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
   }catch(e){}
 })();
 </script>
-<script src="assets/board.js?v=20261215-1125"></script>
+<script src="assets/board.js?v=20261215-1140"></script>
+<script src="assets/wheel.js?v=20261215-1140"></script>
 </body>
 </html>
