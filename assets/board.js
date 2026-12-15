@@ -5,22 +5,24 @@
   if (window.__nafisBoard) return;
   window.__nafisBoard = true;
 
-  var KEY = 'nafis_board_v1';
-  var S = { gid: '', sid: '', i: -1, answered: {}, points: 0, name: '' };
+  /* لا يوجد أي تخزين دائم: كل فتح للصفحة يبدأ اللوحة من جديد (مفيش سؤال يفضل معلَّم محلول). */
+  var S = { gid: '', sid: '', i: -1, answered: {}, points: 0, perm: [] };
 
-  function load(gid, sid) {
-    var all = {};
-    try { all = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { all = {}; }
-    var k = gid + '-' + sid;
-    var st = all[k] || {};
-    S = { gid: gid, sid: sid, i: -1, answered: st.answered || {}, points: st.points || 0, name: st.name || (window.P && P.name) || '' };
-    return all;
+  /* ترتيب عشوائي جديد لكل زيارة: الرقم ثابت، والسؤال اللي تحته بيتغيّر. */
+  function newPerm(n) {
+    var a = [], i, j, k, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (j = a.length - 1; j > 0; j--) {
+      k = Math.floor(Math.random() * (j + 1));
+      t = a[j]; a[j] = a[k]; a[k] = t;
+    }
+    return a;
   }
-  function save() {
-    var all = {};
-    try { all = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { all = {}; }
-    all[S.gid + '-' + S.sid] = { answered: S.answered, points: S.points, name: S.name, at: Date.now() };
-    try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
+  /* الرقم (display) -> السؤال الحقيقي في البنك */
+  function qAt(d) {
+    var bb = b();
+    if (!bb || !S.perm || S.perm[d] == null) return null;
+    return bb.qs[S.perm[d]] || null;
   }
   function b() { return bank(S.gid, S.sid); }
   function answeredCount() { return Object.keys(S.answered).length; }
@@ -43,7 +45,8 @@
   };
 
   window.startBoard = function (gid, sid) {
-    load(gid, sid);
+    var bb = bank(gid, sid);
+    S = { gid: gid, sid: sid, i: -1, answered: {}, points: 0, perm: newPerm(bb ? bb.qs.length : 0) };
     paint();
   };
 
@@ -55,7 +58,7 @@
       '<div class="nb-head"><span class="nb-title">' + esc(bb.name) + '</span>' +
         '<span class="nb-sub">' + arNum(total) + ' سؤالًا · اختر رقمًا ليظهر لك سؤاله</span></div>' +
       '<div class="nb-bar">' +
-        '<input id="nbname" placeholder="اسم الطالب" value="' + esc(S.name) + '">' +
+        '<input id="nbname" placeholder="اسم الطالب" value="' + esc((window.P && P.name) || '') + '">' +
         '<span class="nb-stat" id="nbprog">أجبت عن ' + arNum(done) + ' من ' + arNum(total) + '</span>' +
         '<span class="nb-stat gold" id="nbpts">⭐ النقاط: ' + arNum(S.points) + '</span>' +
         '<button class="nb-btn ghost" id="nbreset" style="padding:9px 13px;font-size:13px">ابدأ من جديد</button>' +
@@ -65,10 +68,10 @@
       '<div class="nb-legend"><span><i class="l-new"></i>لم يُجب</span><span><i class="l-ok"></i>إجابة صحيحة</span><span><i class="l-bad"></i>إجابة خاطئة</span></div>';
     paintNums();
     var nm = document.getElementById('nbname');
-    if (nm) nm.onchange = function () { S.name = nm.value.trim(); if (window.P) { P.name = S.name; savePlayers(); } save(); };
+    if (nm) nm.onchange = function () { if (window.P) { P.name = nm.value.trim(); savePlayers(); } };
     var rs = document.getElementById('nbreset');
     if (rs) rs.onclick = function () {
-      S.answered = {}; S.points = 0; save(); paint();
+      S.answered = {}; S.points = 0; S.perm = newPerm(b().qs.length); paint();
       toast('لوحة جديدة — كل الأرقام مفتوحة من الأول', 'info');
     };
   }
@@ -80,7 +83,7 @@
     for (var i = 0; i < bb.qs.length; i++) {
       var stt = S.answered[i];
       html += '<button class="nb' + (stt === 'ok' ? ' ok' : stt === 'bad' ? ' bad' : '') + (S.i === i ? ' now' : '') + '" ' +
-        'data-i="' + i + '" aria-label="السؤال ' + arNum(i + 1) + '، ' + esc(bb.qs[i].c) + '">' + arNum(i + 1) + '</button>';
+        'data-i="' + i + '" aria-label="السؤال ' + arNum(i + 1) + '، ' + esc((qAt(i) || {}).c || '') + '">' + arNum(i + 1) + '</button>';
     }
     g.innerHTML = html;
     var btns = g.getElementsByTagName('button');
@@ -100,7 +103,7 @@
 
   /* ---------- السؤال ---------- */
   function openQ(i) {
-    var bb = b(), q = bb.qs[i];
+    var bb = b(), q = qAt(i);
     if (!q) return;
     S.i = i;
     var st = document.getElementById('nbstage');
@@ -129,7 +132,7 @@
   }
 
   function answer(k, opts, btns) {
-    var bb = b(), q = bb.qs[S.i], picked = opts[k];
+    var bb = b(), q = qAt(S.i), picked = opts[k];
     for (var j = 0; j < btns.length; j++) btns[j].disabled = true;
     for (var m = 0; m < btns.length; m++) {
       var o = opts[m];
@@ -146,7 +149,6 @@
       if (!wasAnswered) S.answered[S.i] = 'bad';
       if (window.SFX) SFX.bad(); else if (window.oops) oops();
     }
-    save();
     var why = document.getElementById('nbwhy');
     if (why) {
       why.innerHTML = '<div class="nb-why ' + (picked.ok ? 'good' : 'bad') + '">' +
