@@ -118,6 +118,7 @@
       '<div class="opts" id="nbopts">' + opts.map(function (o, k) {
         return '<button class="opt" data-k="' + k + '"><span class="k">' + letters[k] + '</span><span>' + esc(o.t) + '</span></button>';
       }).join('') + '</div>' +
+      '<button class="nb-rev" id="nbrev" type="button">إظهار الحل</button>' +
       '<div id="nbwhy"></div>' +
       '<div class="nb-acts" id="nbacts"></div>' +
       '</div>';
@@ -128,6 +129,8 @@
     for (var k = 0; k < btns.length; k++) {
       btns[k].onclick = function () { answer(+this.getAttribute('data-k'), opts, btns); };
     }
+    var rev = document.getElementById('nbrev');
+    if (rev) rev.onclick = function () { revealQ(i, q, opts, btns, rev); };
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -168,6 +171,32 @@
     var pt = document.getElementById('nbpts2');
     if (pt) pt.textContent = '⭐ ' + arNum(S.points);
     refreshBar();
+  }
+
+  /* إظهار الحل: بيكشف الإجابة والشرح من غير ما يضيف نقاط ولا يحسب السؤال صح */
+  function revealQ(i, q, opts, btns, btn) {
+    for (var j = 0; j < btns.length; j++) btns[j].disabled = true;
+    for (var m = 0; m < opts.length; m++) {
+      if (opts[m].ok) btns[m].classList.add('rev');
+    }
+    var why = document.getElementById('nbwhy');
+    if (why) {
+      why.innerHTML = '<div class="nb-why rev">' +
+        '<span class="nb-why-t">الإجابة الصحيحة: «' + esc(q.a) + '»</span>' +
+        (q.why ? esc(q.why) : '') +
+        '<span class="nb-why-n">هذا السؤال لا يُحسب صحيحًا في النتيجة.</span></div>';
+    }
+    if (btn) { btn.disabled = true; }
+    var acts = document.getElementById('nbacts');
+    var next = nextIndex();
+    if (acts) {
+      acts.innerHTML = '<button class="nb-btn gold" id="nbnext">' + (next < 0 ? 'خلصت كل الأسئلة 🎉' : 'السؤال التالي ←') + '</button>' +
+        '<button class="nb-btn ghost" id="nbb2">العودة للوحة</button>';
+      var nb = document.getElementById('nbnext');
+      if (nb) nb.onclick = function () { if (next < 0) back(); else openQ(next); };
+      var b2 = document.getElementById('nbb2');
+      if (b2) b2.onclick = back;
+    }
   }
 
   function nextIndex() {
