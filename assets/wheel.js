@@ -235,7 +235,9 @@
       '</div>';
   };
 
-  window.startWheel = function () {
+  /* الاسم مختلف عن startWheel بتاعة لعبة «عجلة نافس» اللي في index.html:
+     الملف ده بيتحمّل بعد الصفحة، فكان بيلغيها واللعبة تطلع شاشة فاضية. */
+  window.startWheelView = function () {
     W.spinning = false; W.winner = null; W.sel = -1; W.rot = 0;
     loadStudents();
     paintWheel();

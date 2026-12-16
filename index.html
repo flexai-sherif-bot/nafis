@@ -6,7 +6,7 @@
 <title>منصة نافس — أ/ شريف الدمرداش | ثالث وسادس ابتدائي</title>
 <meta name="description" content="منصة نافس: تدريبات واختبارات نافس لثالث وسادس ابتدائي، أسئلة حقيقية على مهارات المنهج، وألعاب متنوعة. إعداد أ/ شريف الدمرداش.">
 <meta name="theme-color" content="#030f3a">
-<meta name="nafis-build" content="20261215-1300">
+<meta name="nafis-build" content="20261216-1040">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -579,7 +579,7 @@ html.lite .gcard::after{opacity:.55;animation:none}
   background:linear-gradient(180deg,rgba(3,15,58,.74) 0%,rgba(6,26,77,.52) 42%,rgba(3,15,58,.8) 100%)}
 @media(max-width:700px){#pagebg{opacity:.45}}
 </style>
-<link rel="stylesheet" href="assets/board.css?v=20261215-1300">
+<link rel="stylesheet" href="assets/board.css?v=20261216-1040">
 <link rel="stylesheet" href="assets/wheel.css">
 </head>
 <body>
@@ -814,7 +814,9 @@ function render() {
   if (v.name === 'exam' && v.args[0]) startExam(v.args[0], v.args[1]);
   if (v.name === 'bank') bindBank();
   if (v.name === 'board') startBoard(v.args[0], v.args[1]);
-  if (v.name === 'wheel') startWheel();
+  /* عجلة الطلاب في صفحة #/wheel اسمها startWheelView في assets/wheel.js،
+     عشان ما تلغيش startWheel بتاعة لعبة «عجلة نافس» في محرك الألعاب. */
+  if (v.name === 'wheel' && typeof startWheelView === 'function') startWheelView();
 }
 /* خلفية تعليمية لكل صفحة */
 var BG_DESK = 'url(assets/img/login-bg-desktop.webp)';
@@ -1570,16 +1572,25 @@ function startMemory(gid, sid) {
 
 /* ===== بنك الأسئلة ===== */
 var BANK = { gid: 'g3', sid: 'reading', cat: '', q: '', page: 0, per: 15 };
+/* المهارات الفرعية الحقيقية بس: بنوك الأسئلة فيها سطر تالف اسمه «[» من غير أسئلة */
+function bankCats(b) {
+  return (b && b.cats ? b.cats : []).filter(function (c) {
+    return c && /[\u0621-\u064A]/.test(String(c.name || ''));
+  });
+}
 function viewBank(gid, sid) {
   if (gid) BANK.gid = gid;
   if (sid) BANK.sid = sid;
   if (!bank(BANK.gid, BANK.sid)) { BANK.gid = 'g3'; BANK.sid = 'reading'; }
+  /* أي دخول لصفحة البنك (لينك أو تغيير الصف/المهارة) بيبدأ من غير فلتر،
+     عشان ما يفضلش فلتر قديم شغال في الخلفية والصفحة تطلع «مفيش نتايج مطابقة». */
+  BANK.cat = ''; BANK.q = ''; BANK.page = 0;
   var b = bank(BANK.gid, BANK.sid);
   return '<div class="sec"><img class="seckid" src="assets/img/cartoon2.webp" alt=""><h2>بنك أسئلة نافس</h2><span class="hint">' + totalQs().toLocaleString('ar-EG') + ' سؤال في المنصة</span></div>' +
     '<div class="panel"><div class="filters">' +
     '<select id="bg">' + D.grades.map(function (g) { return '<option value="' + g.id + '"' + (g.id === BANK.gid ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join('') + '</select>' +
     '<select id="bs">' + grade(BANK.gid).skills.map(function (s) { return '<option value="' + s.id + '"' + (s.id === BANK.sid ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' +
-    '<select id="bc"><option value="">كل المهارات الفرعية</option>' + b.cats.map(function (c) { return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + c.n + ')</option>'; }).join('') + '</select>' +
+    '<select id="bc"><option value="">كل المهارات الفرعية</option>' + bankCats(b).map(function (c) { return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + c.n + ')</option>'; }).join('') + '</select>' +
     '<input type="search" id="bq" placeholder="ابحث في الأسئلة…" style="flex:1 1 180px">' +
     '</div><div id="blist" class="qlist"></div><div class="pager" id="bpager"></div></div>';
 }
@@ -1977,7 +1988,7 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
 <script>
 /* تحديث ذاتي: لو النسخة على السيرفر أحدث من اللي في الكاش، نعيد التحميل مرة واحدة */
 (function(){
-  var B='20261215-1300';
+  var B='20261216-1040';
   try{ if(sessionStorage.getItem('nafis_seen')===B) return; }catch(e){}
   try{
     fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}}).then(function(r){return r.text()}).then(function(t){
@@ -1990,8 +2001,8 @@ if (document.readyState !== 'loading') boot(); else document.addEventListener('D
   }catch(e){}
 })();
 </script>
-<script src="assets/board.js?v=20261215-1300"></script>
-<script src="assets/wheel.js?v=20261215-1140"></script>
-<script src="assets/brand.js?v=20261215-1300"></script>
+<script src="assets/board.js?v=20261216-1040"></script>
+<script src="assets/wheel.js?v=20261216-1040"></script>
+<script src="assets/brand.js?v=20261216-1040"></script>
 </body>
 </html>

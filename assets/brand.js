@@ -16,7 +16,9 @@
     + '.ibn-sig{margin-top:8px;padding:7px 10px 3px;border-top:1px dashed rgba(13,27,62,.22);'
     + 'text-align:center;font-family:Cairo,Tahoma,sans-serif;line-height:1.7;color:#3b4a63}'
     + '.ibn-sig .ibn-s1{display:block;font-size:12.5px;font-weight:700;color:#0a2a8a}'
-    + '.ibn-sig .ibn-s2{display:block;font-size:11.5px;opacity:.95}';
+    + '.ibn-sig .ibn-s2{display:block;font-size:11.5px;opacity:.95}'
+    /* التوقيع اللي جوه بطاقة السؤال هو النسخة الوحيدة على الشاشة */
+    + 'body.ibn-card-sig .foot .sg-cred-main{display:none}';
 
   function style() {
     if (document.getElementById('ibn-brand-css')) return;
@@ -56,10 +58,19 @@
   var pending = false;
   function scan() {
     pending = false;
-    var ws = document.querySelectorAll('.nb-qwrap');
-    if (!ws.length) return;
-    style();
-    for (var i = 0; i < ws.length; i++) decorate(ws[i]);
+    var ws = document.querySelectorAll('.nb-qwrap'), has = false;
+    if (ws.length) {
+      style();
+      for (var i = 0; i < ws.length; i++) {
+        decorate(ws[i]);
+        if (ws[i].querySelector('.ibn-sig')) has = true;
+      }
+    }
+    /* سطر «إعداد» في الفوتر مكرر مع اللي جوه البطاقة، فبيتخفي وهو معروض بس */
+    if (document.body) {
+      if (has) document.body.classList.add('ibn-card-sig');
+      else document.body.classList.remove('ibn-card-sig');
+    }
   }
   function later() {
     if (pending) return;
