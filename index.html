@@ -617,10 +617,21 @@ html.lite .gcard::after{opacity:.55;animation:none}
   </footer>
 </div>
 <script>
-var META=[{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g5","name":"خامس ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"}]},{"id":"g6","name":"سادس ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"analysis","name":"التحليل وإبداء الرأي","icon":"🧠"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]}];
+var META=[{"id":"g1","name":"أول ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g2","name":"ثاني ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g3","name":"ثالث ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g4","name":"رابع ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g5","name":"خامس ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"taste","name":"التذوق والتحليل وإبداء الرأي","icon":"✨"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]},{"id":"g6","name":"سادس ابتدائي","skills":[{"id":"reading","name":"الفهم القرائي","icon":"📖"},{"id":"analysis","name":"التحليل وإبداء الرأي","icon":"🧠"},{"id":"vocab","name":"اكتساب المفردات","icon":"🔤"}]}];
 var TOTAL=0;
 
 </script>
+<script src="assets/q-g1-reading.js?v=20261217-0811"></script>
+<script src="assets/q-g1-taste.js?v=20261217-0811"></script>
+<script src="assets/q-g1-vocab.js?v=20261217-0811"></script>
+<script src="assets/q-g2-reading.js?v=20261217-0811"></script>
+<script src="assets/q-g2-taste.js?v=20261217-0811"></script>
+<script src="assets/q-g2-vocab.js?v=20261217-0811"></script>
+<script src="assets/q-g4-reading.js?v=20261217-0811"></script>
+<script src="assets/q-g4-taste.js?v=20261217-0811"></script>
+<script src="assets/q-g4-vocab.js?v=20261217-0811"></script>
+<script src="assets/q-g5-taste.js?v=20261217-0811"></script>
+<script src="assets/q-g5-vocab.js?v=20261217-0811"></script>
 <script src="assets/q-g3-reading.js?v=20261217-0045"></script>
 <script src="assets/q-g3-taste.js?v=20261216-2235"></script>
 <script src="assets/q-g3-vocab.js?v=20261216-2235"></script>
@@ -636,7 +647,7 @@ function buildData() {
     return {
       id: g.id, name: g.name, skills: g.skills.map(function (sk) {
         var p = (window.NB || {})[g.id + '-' + sk.id] || { q: [], c: [] };
-        var qs = (p.q || []).map(function (a) { return { c: a[0], q: a[1], a: a[2], w: [a[3], a[4]], why: a[5] }; });
+        var qs = (p.q || []).map(function (a) { return { c: a[0], q: a[1], a: a[2], w: a.slice(3, a.length - 1), why: a[a.length - 1] }; });
         return { id: sk.id, name: sk.name, icon: sk.icon, count: qs.length,
                  cats: (p.c || []).map(function (x) { return { name: x[0], n: x[1] }; }), qs: qs };
       })
