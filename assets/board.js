@@ -108,7 +108,7 @@
     S.i = i;
     var st = document.getElementById('nbstage');
     var opts = optsOf(q);
-    var letters = ['أ', 'ب', 'ج'];
+    var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
     var html = '<div class="nb-qwrap">' +
       '<div class="nb-qtop"><button class="nb-btn ghost" id="nbb" style="padding:8px 13px;font-size:13px">← رجوع للوحة</button>' +
         '<span class="nb-count">السؤال ' + arNum(i + 1) + ' من ' + arNum(bb.qs.length) + '</span>' +
