@@ -7,7 +7,7 @@
 
   var LOGO = 'assets/img/ibn-roshd-logo.png';
   var SIG = 'إعداد أ/ شريف الدمرداش';
-  var SCHOOL = 'ابتدائية ابن رشد بالمهدية أهلي بنين';
+  var SCHOOL = '';
 
   var CSS = ''
     + '.nb-qbox{position:relative}'
@@ -33,12 +33,7 @@
     w.setAttribute('data-ibn', '1');
     var box = w.querySelector('.nb-qbox');
     if (box && !box.querySelector('.ibn-logo')) {
-      var img = document.createElement('img');
-      img.className = 'ibn-logo';
-      img.src = LOGO;
-      img.alt = 'ابن رشد';
-      img.setAttribute('aria-hidden', 'true');
-      box.appendChild(img);
+      /* شعار المدرسة اتشال: منصة نافس بهوية نافس بس */
     }
     if (!w.querySelector('.ibn-sig')) {
       var d = document.createElement('div');
