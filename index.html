@@ -1317,7 +1317,7 @@ function startSpeed(gid, sid) {
     optsOf(q).forEach(function (o, k) {
       var el = document.createElement('button');
       el.className = 'opt';
-      el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج'][k] + '</span><span>' + esc(o.t) + '</span>';
+      el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج', 'د', 'هـ'][k] + '</span><span>' + esc(o.t) + '</span>';
       el.onclick = function () {
         if (locked) return; locked = true;
         var ok = o.ok;
@@ -1387,7 +1387,7 @@ function startWheel(gid, sid) {
     var optsEl = $('#opts'), locked = false;
     optsOf(q).forEach(function (o, k) {
       var el = document.createElement('button'); el.className = 'opt';
-      el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج'][k] + '</span><span>' + esc(o.t) + '</span>';
+      el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج', 'د', 'هـ'][k] + '</span><span>' + esc(o.t) + '</span>';
       el.onclick = function () {
         if (locked) return; locked = true;
         el.classList.add(o.ok ? 'ok' : 'bad');
@@ -1844,7 +1844,7 @@ function startExam(gid, sid) {
     var optsEl = $('#opts'), chosen = null;
     optsOf(q).forEach(function (o, k) {
       var el = document.createElement('button'); el.className = 'opt';
-      el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج'][k] + '</span><span>' + esc(o.t) + '</span>';
+      el.innerHTML = '<span class="k">' + ['أ', 'ب', 'ج', 'د', 'هـ'][k] + '</span><span>' + esc(o.t) + '</span>';
       el.onclick = function () {
         SFX.pop();
         chosen = o;
