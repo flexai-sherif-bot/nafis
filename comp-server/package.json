@@ -1,0 +1,9 @@
+{
+  "name": "class-competition",
+  "version": "1.0.0",
+  "private": true,
+  "description": "مسابقة صفية — كود جلسة وترتيب لحظي (خدمة مجانية)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
