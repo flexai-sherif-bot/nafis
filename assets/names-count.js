@@ -39,10 +39,11 @@
 
   function place(el) {
     var chips = chipsBox();
-    if (chips && chips.parentNode && el.previousElementSibling !== chips) {
+    if (chips && chips.parentNode && el.parentNode !== chips.parentNode) {
       chips.parentNode.insertBefore(el, chips);
       return true;
     }
+    if (chips && chips.parentNode && el.parentNode === chips.parentNode) return true;
     if (el.parentNode) return true;
     var title = document.querySelector('.sg-class-title');
     if (title && title.parentNode) {
@@ -56,6 +57,11 @@
 
   var last = -1;
   function refresh() {
+    if (window.__ncBusy) return;
+    window.__ncBusy = true;
+    try { refreshInner(); } finally { window.__ncBusy = false; }
+  }
+  function refreshInner() {
     var n = count();
     var el = badge();
     if (n === null) { if (el.parentNode) el.style.display = 'none'; return; }
