@@ -101,8 +101,10 @@ background:rgba(255,255,255,.08);color:#fff;font:700 17px/1.6 inherit;cursor:poi
     es.onerror = function () { /* المتصفح يعيد الاتصال تلقائيًا */ };
   }
 
+  function count(n) { return n === 1 ? 'طالب واحد' : n + ' طلاب'; }
+
   function render(s) {
-    if (s.status === 'waiting') { $('status').textContent = 'في انتظار المعلم… (' + s.players.length + ' طالب)'; $('qBox').classList.add('hide'); return; }
+    if (s.status === 'waiting') { $('status').textContent = 'في انتظار المعلم… (' + count(s.players.length) + ')'; $('qBox').classList.add('hide'); return; }
     if (s.status === 'done') {
       $('status').textContent = 'انتهت المسابقة 🎉';
       var me = s.players.filter(function (p) { return p.id === st.pid; })[0];
@@ -111,6 +113,7 @@ background:rgba(255,255,255,.08);color:#fff;font:700 17px/1.6 inherit;cursor:poi
       return;
     }
     if (!s.question) { $('qBox').classList.add('hide'); return; }
+    $('status').textContent = s.title || 'مسابقة صفية';
     if (s.qi !== st.lastQi) {
       st.lastQi = s.qi; st.qStart = Date.now(); st.answered = false;
       $('qBox').classList.remove('hide');
@@ -125,7 +128,7 @@ background:rgba(255,255,255,.08);color:#fff;font:700 17px/1.6 inherit;cursor:poi
       });
     }
     var me = s.players.filter(function (p) { return p.id === st.pid; })[0];
-    if (me) $('scoreLine').textContent = 'نقاطك: ' + me.pts + ' ⭐ — عدد اللاعبين: ' + s.players.length;
+    if (me) $('scoreLine').textContent = 'نقاطك: ' + me.pts + ' ⭐ — عدد اللاعبين: ' + count(s.players.length);
   }
 
   function answer(choice, btn) {
